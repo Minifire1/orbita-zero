@@ -1,53 +1,150 @@
 # Roadmap di Orbita Zero
 
-Piano di sviluppo della versione 1.0. Le date sono quelle del documento di progettazione [PLAN.md](PLAN.md).
+Piano di sviluppo della versione 1.0, con i dettagli tecnici. I numeri e le formule vengono dal documento di progettazione [PLAN.md](PLAN.md).
 
 **Scadenza:** inizio gennaio 2027
-**Congelamento delle funzionalità:** 29 dicembre 2026 (dopo, solo correzioni di errori e rifiniture)
+**Congelamento delle funzionalità:** 29 dicembre 2026 (dopo, solo correzioni e rifiniture)
 
-Legenda: [x] fatto · [ ] da fare · (in corso) = in lavorazione
+Legenda: [x] fatto · [ ] da fare · **Fatto quando:** il criterio per considerare la voce completa.
 
 ---
 
-## Settimana 1 — 2–8 dicembre: "Il razzo vola"
+## Settimana 1 — 2–8 dicembre (in ritardo, da recuperare entro il 13 dicembre): "Il razzo vola"
 
-- [x] Finestra di gioco con sfondo e titolo
-- [x] Pianeta, luna, stelle e comete (scena visiva)
-- [ ] Funzioni per ogni parte disegnata (`drawComet`, `drawMoon`, `drawPlanet`, `drawTitle`) (in corso)
-- [ ] Ciclo di gioco con passo temporale fisso (0,02 s)
-- [ ] Razzo di prova: gravità, spinta e rotazione
-- [ ] Contatto con il suolo: atterraggio o schianto
-- [ ] HUD: quota, velocità, acceleratore, carburante
+### Scena visiva
+- [x] Finestra 1100 × 800 con sfondo, titolo e sottotitolo
+- [x] Pianeta con alone a 3 anelli, oceano e terre
+- [x] Luna con sfumature e crateri
+- [x] 200 stelle casuali in array, una su dieci luminosa
+- [x] Tre comete con code sfumate
+- [x] Anello orbitale tratteggiato
+- [ ] Funzioni separate: `drawComet(headX, headY)`, `drawMoon(centerX, centerY)`, `drawPlanet()`, `drawTitle()` (in corso)
 
-**Obiettivo:** il razzo decolla, si inclina e si schianta quando finisce il carburante.
+### Ciclo di gioco
+- [ ] `while` principale: pulisci lo schermo → aggiorna la fisica → disegna → `Present()` → `Wait(16)`
+- [ ] Passo temporale fisso `dt = 0.02 s` (la fisica avanza sempre di 0,02 s per passo, qualunque sia la velocità del PC)
+- [ ] Variabili di stato del razzo: `x, y, vx, vy` (m, m/s, centro del pianeta = (0, 0)), `angle, angVel, targetAngle`, `throttle`, `fuel`
 
-## Settimana 2 — 9–15 dicembre: "Il razzo orbita"
+### Fisica di base
+- [ ] Distanza e quota: `r = √(x² + y²)`, `alt = r − R`, con `R = 6 371 000 m`
+- [ ] Gravità: `a = −GM / r³ · (x, y)`, con `GM = 3,986 × 10¹⁴ m³/s²`
+- [ ] Spinta: `F = thrustVac · (isp / ispVac) · throttle`, con `mdot = thrustVac · throttle / (ispVac · g0)` (g0 = 9,81)
+- [ ] Integrazione di Verlet per posizione e velocità
 
-- [ ] Elementi orbitali: apoastro e periastro
-- [ ] Vista mappa con la linea dell'orbita
-- [ ] Accelerazione del tempo con regole chiare
-- [ ] Controlli automatici di verifica all'avvio (`selftest`)
+### Rotazione e controlli
+- [ ] Tasti A/D: `targetAngle` cambia di ±1° per pressione (`LastBufferedKey()` in ciclo)
+- [ ] Il razzo ruota verso `targetAngle` con velocità massima 10°/s e accelerazione 2°/s²
 
-**Obiettivo:** il razzo raggiunge un'orbita stabile e può accelerare il tempo senza che l'orbita si deformi.
+### Atterraggio e schianto
+- [ ] Contatto con il suolo quando `alt ≤ 0`
+- [ ] **Atterrato:** velocità < 10 m/s e inclinazione < 20° rispetto alla verticale locale
+- [ ] **Schiantato:** tutti gli altri casi
+
+### HUD
+- [ ] Quota, velocità verticale e orizzontale, acceleratore, carburante (testo con `DrawString`)
+
+**Fatto quando:** il razzo decolla, si inclina con A/D, e si schianta quando finisce il carburante.
+
+---
+
+## Settimana 2 — 9–15 dicembre: "Il razzo orbita" e il menu
+
+### Elementi orbitali (formule)
+- [ ] Energia: `ε = v²/2 − GM/r`
+- [ ] Semiasse maggiore: `a = −GM / (2ε)`
+- [ ] Momento angolare (2D): `h = x·vy − y·vx`
+- [ ] Vettore di eccentricità: `e⃗ = ((v² − GM/r)·r⃗ − (r⃗·v⃗)·v⃗) / GM`, e `e = |e⃗|`
+- [ ] Apoastro e periastro: `Ap = a(1 + e) − R`, `Pe = a(1 − e) − R` (Ap solo se `e < 1`)
+- [ ] Linea dell'orbita: `r(θ) = p / (1 + e·cos(θ − ω))`, con `p = h² / GM`, campionata a circa 200 punti
+
+**Fatto quando:** l'HUD mostra Ap e Pe corretti per un'orbita circolare a 150 km (circa 7 820 m/s).
+
+### Vista mappa
+- [ ] Tasto M: alterna tra vista di volo e vista mappa
+- [ ] Vista mappa: pianeta, anello dell'atmosfera, linea dell'orbita, marcatori Ap e Pe
+
+### Accelerazione del tempo
+- [ ] Tasti `,` e `.`: 1×, 5×, 10×, 50×, 100× (più passi di fisica per frame)
+- [ ] Regola: torna a 1× se l'acceleratore è sopra 0, o se la quota è sotto 100 km
+
+### Menu principale (HUB)
+- [ ] Titolo e sfondo già pronti (dalla scena visiva)
+- [ ] Due pulsanti rettangolari: **Assembly Building** (va a BUILD) e **Launchpad** (vola con il razzo attuale)
+- [ ] Clic del mouse con `MouseX()`, `MouseY()` e `LeftMousePressed()`
+- [ ] Testo con il nome della compagnia e la missione del giorno
+
+**Fatto quando:** dal menu si può andare al lancio e tornare indietro senza errori.
+
+### Controlli automatici (`selftest`)
+- [ ] Un'orbita circolare a 100 km resta entro lo 0,1% del raggio dopo 10 orbite a tempo accelerato
+- [ ] Gli elementi orbitali di uno stato circolare danno `e ≈ 0` e `Ap ≈ Pe ≈ 100 km`
+- [ ] Il Δv del razzo iniziale corrisponde ai valori di progetto (±1%)
+
+**Fatto quando:** tutti e tre i controlli passano all'avvio in modalità Debug.
+
+---
 
 ## Settimana 3 — 16–29 dicembre: "Il razzo è una sonda" → CONGELAMENTO
 
-- [ ] Atmosfera (densità che scende con la quota), resistenza dell'aria
-- [ ] Calore di rientro e combustione dei pezzi
-- [ ] Separazione degli stadi e paracadute
-- [ ] Schermata BUILD: stadi, serbatoi, moduli della capsula, Δv e TWR
-- [ ] Moduli: radio, camera, sensore, pannello solare, batteria
-- [ ] Dati raccolti e registrati, con ritardo della luce sull'HUD
-- [ ] Schermate HUB e RESULTS con gli obiettivi della missione
+### Atmosfera e calore
+- [ ] Densità: `ρ = 1,225 · e^(−alt / 8 500 m)` per `alt < 100 km`, altrimenti `ρ = 0`
+- [ ] Resistenza dell'aria: `D = ½ · ρ · v² · CdA`, con `CdA = 2,0 m²` per il razzo e `550 m²` con paracadute aperto
+- [ ] Calore di Sutton–Graves: `q = 1,7415 × 10⁻⁴ · √(ρ / R_N) · v³` W/m², con `R_N = 1 m`
+- [ ] Limite dei pezzi senza scudo: `q_max = ε · σ · T⁴` (σ = 5,67 × 10⁻⁸), con T = 316 °C per l'acciaio
+- [ ] Scudo termico leggero (fino a 4 MW/m²) e pesante (fino a 10 MW/m²)
 
-**Obiettivo:** la prova completa funziona una volta dall'inizio alla fine.
+**Fatto quando:** un razzo senza scudo si distrugge in rientro, e uno con scudo sopravvive.
+
+### Stadi e paracadute
+- [ ] Spazio: rimuove tutti i pezzi dello stadio attuale e attiva il successivo
+- [ ] Paracadute: si apre solo sotto 250 m/s; se la velocità è più alta, viene strappato
+
+### Motori e guasti
+- [ ] Probabilità di guasto all'accensione: 2%, durante la combustione: 0,05% al secondo
+- [ ] Moltiplicatore in max-Q (pressione dinamica > 20 kPa): ×3
+- [ ] Tre tipi di guasto: spento (40%), metà spinta (40%), metà spinta e poi esplode dopo 5 s (20%)
+
+### Serbatoi e massa
+- [ ] Massa del serbatoio = massa a vuoto (in base al materiale) + propellente (fill % × massimo)
+- [ ] Massa a vuoto: volume del guscio × densità × 1,5 (con parete di 2 mm e diametro di 2,5 m)
+- [ ] Acciaio: 7 850 kg/m³; Al-Li: 2 720 kg/m³
+- [ ] Limite strutturale: `σ = (massa sopra · g · fattore di carico) / area della parete`, che non deve superare `snervamento / 1,5`
+
+### Schermata BUILD
+- [ ] 1–3 stadi; ogni stadio con un motore e 1–5 serbatoi
+- [ ] Riempimento dei serbatoi da 0% a 100% in passi del 10%
+- [ ] Scelta del materiale del serbatoio: acciaio o Al-Li
+- [ ] Moduli della capsula: scudo, paracadute, supporto vitale (solo equipaggio), RCS, radio, camera, sensore, pannello solare, batteria
+- [ ] Δv ideale per stadio (`Δv = Isp · g0 · ln(m_pieno / m_vuoto)`) e TWR, aggiornati in tempo reale
+- [ ] Obiettivo visivo: 7 820 m/s per l'orbita a 150 km
+- [ ] Preset Starter: 2 stadi, 100% di riempimento
+
+### Dati e radio
+- [ ] Foto e letture dei sensori registrate sulla sonda (senza punteggio in v1.0)
+- [ ] Radio: invio dei dati in orbita; ritardo della luce = distanza ÷ velocità della luce, mostrato sull'HUD
+- [ ] Senza radio: i dati si recuperano solo con un atterraggio intatto
+
+### Energia
+- [ ] Pannello solare: 500 W alla luce del sole, 0 nell'ombra terrestre
+- [ ] Batteria: 200 Wh
+- [ ] Consumi: radio 50 W, camera 20 W per foto, sensore 10 W, supporto vitale 300 W
+
+### Schermate RESULTS e HUB
+- [ ] Esito: ATTERRATO / SCHIANTATO / BRUCIATO / ABBANDONATO
+- [ ] Obiettivi della missione con ✓ / ✗
+- [ ] Bilancio del Δv: ideale − perdite per gravità, resistenza e altro
+- [ ] Pulsanti: Ricostruisci e Menu
+
+**Fatto quando:** la prova completa (costruire una sonda, arrivare in orbita, raccogliere dati, tornare) funziona una volta dall'inizio alla fine.
+
+---
 
 ## Dal 30 dicembre — fino alla scadenza: rifinitura
 
-- [ ] Ritocchi dei numeri giocando (masse, potenza, calore)
+- [ ] Ritocchi dei numeri giocando (masse, potenza, calore, guasti)
 - [ ] Correzione degli errori; prova della prova completa più volte
 - [ ] Versione Release, provata su un altro PC
-- [ ] Extra, solo se in anticipo: controllo di assetto (SAS), quadrante di rotta, detriti, aggiornamento del Centro di Controllo, economia
+- [ ] Extra, solo se in anticipo, in quest'ordine: controllo di assetto (SAS) → quadrante di rotta → detriti → Centro di Controllo → economia
 
 ---
 
