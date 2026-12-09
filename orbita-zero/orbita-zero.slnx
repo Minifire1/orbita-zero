@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="orbita-zero/orbita-zero.vcxproj" Id="7ba6a663-6ec2-441b-a5b5-fa425e79913d" />
+</Solution>
