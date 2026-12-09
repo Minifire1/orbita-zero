@@ -1,0 +1,67 @@
+# Roadmap di Orbita Zero
+
+Piano di sviluppo della versione 1.0. Le date sono quelle del documento di progettazione [PLAN.md](PLAN.md).
+
+**Scadenza:** inizio gennaio 2027
+**Congelamento delle funzionalità:** 29 dicembre 2026 (dopo, solo correzioni di errori e rifiniture)
+
+Legenda: [x] fatto · [ ] da fare · (in corso) = in lavorazione
+
+---
+
+## Settimana 1 — 2–8 dicembre: "Il razzo vola"
+
+- [x] Finestra di gioco con sfondo e titolo
+- [x] Pianeta, luna, stelle e comete (scena visiva)
+- [ ] Funzioni per ogni parte disegnata (`drawComet`, `drawMoon`, `drawPlanet`, `drawTitle`) (in corso)
+- [ ] Ciclo di gioco con passo temporale fisso (0,02 s)
+- [ ] Razzo di prova: gravità, spinta e rotazione
+- [ ] Contatto con il suolo: atterraggio o schianto
+- [ ] HUD: quota, velocità, acceleratore, carburante
+
+**Obiettivo:** il razzo decolla, si inclina e si schianta quando finisce il carburante.
+
+## Settimana 2 — 9–15 dicembre: "Il razzo orbita"
+
+- [ ] Elementi orbitali: apoastro e periastro
+- [ ] Vista mappa con la linea dell'orbita
+- [ ] Accelerazione del tempo con regole chiare
+- [ ] Controlli automatici di verifica all'avvio (`selftest`)
+
+**Obiettivo:** il razzo raggiunge un'orbita stabile e può accelerare il tempo senza che l'orbita si deformi.
+
+## Settimana 3 — 16–29 dicembre: "Il razzo è una sonda" → CONGELAMENTO
+
+- [ ] Atmosfera (densità che scende con la quota), resistenza dell'aria
+- [ ] Calore di rientro e combustione dei pezzi
+- [ ] Separazione degli stadi e paracadute
+- [ ] Schermata BUILD: stadi, serbatoi, moduli della capsula, Δv e TWR
+- [ ] Moduli: radio, camera, sensore, pannello solare, batteria
+- [ ] Dati raccolti e registrati, con ritardo della luce sull'HUD
+- [ ] Schermate HUB e RESULTS con gli obiettivi della missione
+
+**Obiettivo:** la prova completa funziona una volta dall'inizio alla fine.
+
+## Dal 30 dicembre — fino alla scadenza: rifinitura
+
+- [ ] Ritocchi dei numeri giocando (masse, potenza, calore)
+- [ ] Correzione degli errori; prova della prova completa più volte
+- [ ] Versione Release, provata su un altro PC
+- [ ] Extra, solo se in anticipo: controllo di assetto (SAS), quadrante di rotta, detriti, aggiornamento del Centro di Controllo, economia
+
+---
+
+## Dopo la versione 1.0 (v1.1 e oltre)
+
+- Lune con cambio di sfera di influenza
+- Estrazione di risorse da pianeti e lune
+- Vendita delle risorse ed economia
+- Punteggio e premi per i dati scientifici
+- Pezzi avanzati costruiti con le risorse estratte
+- Nodi di manovra e tempo di combustione
+- Salvataggio dei razzi su file
+- Equipaggio umano
+
+---
+
+*Ultimo aggiornamento: 9 dicembre 2026.*
