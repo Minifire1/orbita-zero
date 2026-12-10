@@ -23,8 +23,6 @@ Il progetto è in sviluppo. Versione 1.0 prevista per gennaio 2027, con congelam
 - Atmosfera, calore e rientro
 - Schermata di risultati e menu principale
 
-Il documento di progettazione completo è in [PLAN.md](PLAN.md).
-
 ## Come aprire il progetto
 
 Requisiti:
