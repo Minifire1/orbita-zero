@@ -61,4 +61,4 @@ I controlli sono tutti a pressione singola, perché la libreria non rileva i tas
 
 ## Autori
 
-- _da completare_
+- Galtarossa Mattia
