@@ -9,6 +9,7 @@
 //functions
 void DrawStars();
 void DrawComets();
+void DrawComet(int headX, int headY);
 void DrawMoon();
 void DrawPlanet();
 void DrawTitle();
@@ -38,80 +39,85 @@ static const Color TailMid = MakeColor(90, 120, 160);
 static const Color TailBright = MakeColor(160, 190, 230);
 
 //stars arrays
-const int StarsNumber = 150;
-int StarsXArray[StarsNumber];
-int StarsYArray[StarsNumber];
-int StarsBrightArray[StarsNumber];
+const int starsNumber = 150;
+int starsXArray[starsNumber];
+int starsYArray[starsNumber];
+int starsBrightArray[starsNumber];
+
+//matrix of the comets positions
+int comets[8][4] = { { 240, 210, 2 ,1 },{ 230, 110, 2, 1 },{ 1000, 120, 2 ,1 },{ 260, 420, 2, 1 },{ 420, 300, 2, 1 },{ 600, 430, 2, 1 },{ 1060, 260, 2, 1 },{ 180, 560, 2, 1 } };
 
 void run() {
 	//color background
 	Clear(Background);
 
-	//title and subtitle
-	DrawTitle();
-
-	//stars
-	DrawStars();
-
 	//comets
-	DrawComets();
+	while (true) {
+		Clear(Background);
+		DrawTitle();
+		DrawStars();
+		for (int i = 0; i < 8; i++)
+		{
+			//moves the comets on x
+			comets[i][0] = comets[i][0] + comets[i][2];
+			//moves the comets on y
+			comets[i][1] = comets[i][1] + comets[i][3];
 
-	//moon
-	DrawMoon();
+			if (comets[i][1] - 73 > IMM2D_HEIGHT) {
+				comets[i][1] = -73;
+			}
 
-	//planet
-	DrawPlanet();
+			//checks if the comets arrived to the edge
+			if (comets[i][0] - 170 > IMM2D_WIDTH) {
+				comets[i][0] = -170;
+			}
+		}
+		DrawComets();
+		DrawMoon();
+		DrawPlanet();
+		Present();
+		Wait(16);
+	}
 }
 
 void DrawStars()
 {
 	//cicle for choosing the random number of stars in x and y
-	for (int i = 0; i < StarsNumber; i++) {
-		StarsXArray[i] = RandomInt(0, IMM2D_WIDTH);			//how many stars on x
-		StarsYArray[i] = RandomInt(0, IMM2D_HEIGHT);		//how many stars on y
+	for (int i = 0; i < starsNumber; i++) {
+		starsXArray[i] = RandomInt(0, IMM2D_WIDTH);			//how many stars on x
+		starsYArray[i] = RandomInt(0, IMM2D_HEIGHT);		//how many stars on y
 
 		//random brightness of stars
-		StarsBrightArray[i] = RandomInt(0, 9);
+		starsBrightArray[i] = RandomInt(0, 9);
 	}
 
 	//cicle for drawings the stars
-	for (int j = 0; j < StarsNumber; j++)
+	for (int j = 0; j < starsNumber; j++)
 	{
 		//max brightness of the star
-		if (StarsBrightArray[j] == 0) {
-			DrawPixel(StarsXArray[j], StarsYArray[j], White);
+		if (starsBrightArray[j] == 0) {
+			DrawPixel(starsXArray[j], starsYArray[j], White);
 		}
 		else {
-			DrawPixel(StarsXArray[j], StarsYArray[j], StarDim);
+			DrawPixel(starsXArray[j], starsYArray[j], StarDim);
 		}
 	}
 }
 
 void DrawComets()
 {
-	DrawLine(70, 137, 240, 210, 5, TailFaint);
-	DrawLine(85, 144, 240, 210, 3, TailMid);
-	DrawLine(100, 150, 240, 210, 1, TailBright);
-	DrawCircle(240, 210, 2, TailMid);
-	DrawCircle(240, 210, 1, White);
+	for (int i = 0; i < 8; i++) {
+		DrawComet(comets[i][0], comets[i][1]);
+	}
+}
 
-	DrawLine(60, 37, 230, 110, 5, TailFaint);
-	DrawLine(75, 44, 230, 110, 3, TailMid);
-	DrawLine(90, 50, 230, 110, 1, TailBright);
-	DrawCircle(230, 110, 2, TailMid);
-	DrawCircle(230, 110, 1, White);
-
-	DrawLine(830, 47, 1000, 120, 5, TailFaint);
-	DrawLine(845, 54, 1000, 120, 3, TailMid);
-	DrawLine(860, 60, 1000, 120, 1, TailBright);
-	DrawCircle(1000, 120, 2, TailMid);
-	DrawCircle(1000, 120, 1, White);
-
-	DrawLine(90, 347, 260, 420, 5, TailFaint);
-	DrawLine(105, 354, 260, 420, 3, TailMid);
-	DrawLine(120, 360, 260, 420, 1, TailBright);
-	DrawCircle(260, 420, 2, TailMid);
-	DrawCircle(260, 420, 1, White);
+void DrawComet(int headX, int headY)
+{
+	DrawLine(headX - 170, headY - 73, headX, headY, 5, TailFaint);
+	DrawLine(headX - 155, headY - 66, headX, headY, 3, TailMid);
+	DrawLine(headX - 140, headY - 60, headX, headY, 1, TailBright);
+	DrawCircle(headX, headY, 2, TailMid);
+	DrawCircle(headX, headY, 1, White);
 }
 
 void DrawMoon()
