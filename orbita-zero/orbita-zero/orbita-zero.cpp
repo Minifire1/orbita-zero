@@ -39,10 +39,10 @@ static const Color TailMid = MakeColor(90, 120, 160);
 static const Color TailBright = MakeColor(160, 190, 230);
 
 //stars arrays
-const int starsNumber = 150;
-int starsXArray[starsNumber];
-int starsYArray[starsNumber];
-int starsBrightArray[starsNumber];
+const int starsNumber = 300;
+
+//natrix of the stars
+int stars[starsNumber][3];
 
 //matrix of the comets positions
 int comets[8][4] = { { 240, 210, 2 ,1 },{ 230, 110, 2, 1 },{ 1000, 120, 2 ,1 },{ 260, 420, 2, 1 },{ 420, 300, 2, 1 },{ 600, 430, 2, 1 },{ 1060, 260, 2, 1 },{ 180, 560, 2, 1 } };
@@ -50,6 +50,15 @@ int comets[8][4] = { { 240, 210, 2 ,1 },{ 230, 110, 2, 1 },{ 1000, 120, 2 ,1 },{
 void run() {
 	//color background
 	Clear(Background);
+
+	//stars
+	for (int i = 0; i < starsNumber; i++) {
+		stars[i][0] = RandomInt(0, IMM2D_WIDTH);			//how many stars on x
+		stars[i][1] = RandomInt(0, IMM2D_HEIGHT);		//how many stars on y
+
+		//random brightness of stars
+		stars[i][2] = RandomInt(0, 9);
+	}
 
 	//comets
 	while (true) {
@@ -76,30 +85,21 @@ void run() {
 		DrawMoon();
 		DrawPlanet();
 		Present();
-		Wait(16);
+		Wait(30);
 	}
 }
 
 void DrawStars()
 {
-	//cicle for choosing the random number of stars in x and y
-	for (int i = 0; i < starsNumber; i++) {
-		starsXArray[i] = RandomInt(0, IMM2D_WIDTH);			//how many stars on x
-		starsYArray[i] = RandomInt(0, IMM2D_HEIGHT);		//how many stars on y
-
-		//random brightness of stars
-		starsBrightArray[i] = RandomInt(0, 9);
-	}
-
 	//cicle for drawings the stars
 	for (int j = 0; j < starsNumber; j++)
 	{
 		//max brightness of the star
-		if (starsBrightArray[j] == 0) {
-			DrawPixel(starsXArray[j], starsYArray[j], White);
+		if (stars[j][2] == 0) {
+			DrawPixel(stars[j][0], stars[j][1], White);
 		}
 		else {
-			DrawPixel(starsXArray[j], starsYArray[j], StarDim);
+			DrawPixel(stars[j][0], stars[j][1], StarDim);
 		}
 	}
 }
