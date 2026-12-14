@@ -13,30 +13,20 @@ void DrawComet(int headX, int headY);
 void DrawMoon();
 void DrawPlanet();
 void DrawTitle();
+void DrawButtons();
 
 //colors creation
 static const Color Background = MakeColor(2, 3, 8);
 static const Color Orange = MakeColor(255, 122, 26);
 static const Color NicerCyan = MakeColor(127, 211, 255);
-static const Color Ocean = MakeColor(18, 70, 140);
-static const Color LandForest = MakeColor(60, 120, 50);
-static const Color LandDesert = MakeColor(120, 90, 55);
-static const Color PlanetEdge = MakeColor(47, 95, 138);
-static const Color OuterHaze = MakeColor(24, 42, 64);
-static const Color MiddleGlow = MakeColor(46, 82, 119);
-static const Color GlowBright = MakeColor(72, 129, 186);
 static const Color StarDim = MakeColor(128, 129, 131);
 static const Color LineDim = MakeColor(40, 55, 80);
-static const Color MoonGrey = MakeColor(160, 160, 170);
-static const Color MoonEdge = MakeColor(95, 95, 105);
-static const Color MoonMid = MakeColor(130, 130, 140);
-static const Color MoonLight = MakeColor(175, 175, 185);
-static const Color MoonCrater = MakeColor(110, 110, 120);
-static const Color MoonCraterRim = MakeColor(130, 130, 140);
-static const Color MoonCraterDark = MakeColor(80, 80, 90);
 static const Color TailFaint = MakeColor(50, 70, 100);
 static const Color TailMid = MakeColor(90, 120, 160);
 static const Color TailBright = MakeColor(160, 190, 230);
+static const Color ButtonFill = MakeColor(8, 22, 38);
+static const Color ButtonOutline = MakeColor(127, 211, 255);
+static const Color ButtonText = MakeColor(190, 235, 255);
 
 //stars arrays
 const int starsNumber = 300;
@@ -51,6 +41,9 @@ int comets[8][4] = { { 240, 210, 2 ,1 },{ 230, 110, 2, 1 },{ 1000, 120, 2 ,1 },{
 Image terraNova;
 Image moon;
 
+//screen variables
+int screen = 0;
+
 void run() {
 	//color background
 	Clear(Background);
@@ -64,14 +57,14 @@ void run() {
 		stars[i][2] = RandomInt(0, 9);
 	}
 
+	//images declaration
 	terraNova = LoadImage("terra_nova.png");
 	moon = LoadImage("moon.png");
 
 	//comets
 	while (true) {
 		Clear(Background);
-		DrawTitle();
-		DrawStars();
+
 		for (int i = 0; i < 8; i++)
 		{
 			//moves the comets on x
@@ -88,9 +81,17 @@ void run() {
 				comets[i][0] = -170;
 			}
 		}
+
 		DrawComets();
 		DrawMoon();
 		DrawPlanet();
+		DrawTitle();
+		DrawStars();
+
+		if (screen == 0) {
+			DrawButtons();
+		}
+
 		Present();
 		Wait(30);
 	}
@@ -146,4 +147,22 @@ void DrawTitle()
 	DrawString(700, 75, "ZERO", "Impact", 70, Orange, true);
 
 	DrawString(550, 50, "Colonize the galaxy and beyond", "Impact", 20, NicerCyan, true);
+}
+
+void DrawButtons()
+{
+	//button 1
+	DrawRectangle(400, 280, 300, 60, ButtonFill, ButtonOutline);
+	DrawString(550, 295, "Play", "Consolas", 24, ButtonText, true);
+
+	//button 2
+	DrawRectangle(400, 360, 300, 60, ButtonFill, ButtonOutline);
+	DrawString(550, 375, "Settings", "Consolas", 24, ButtonText, true);
+
+	//button 3
+	DrawRectangle(400, 440, 300, 60, ButtonFill, ButtonOutline);
+	DrawString(550, 455, "Catalog", "Consolas", 24, ButtonText, true);
+
+	//credits button
+	DrawString(1050, 10, "Credits", "Consolas", 14, ButtonText, true);
 }
