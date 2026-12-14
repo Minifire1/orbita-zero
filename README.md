@@ -1,62 +1,67 @@
 # Orbita Zero
 
-Un gioco 2D di razzi e industria spaziale, scritto in C++ con la libreria `immediate2d.h`.
+A 2D rocket and space-industry game written in C++ with the `immediate2d.h` library.
 
-Il giocatore costruisce razzi e sonde, li lancia in orbita attorno al pianeta **Terra Nova**, scatta foto, raccoglie dati e li riporta a casa, via radio oppure atterrando.
+The player builds rockets and probes, launches them into orbit around the planet **Terra Nova**, takes photos, collects data and brings it back home, by radio or by landing.
 
-## Stato del progetto
+## Project status
 
-Il progetto è in sviluppo. Versione 1.0 prevista per gennaio 2027, con congelamento delle funzionalità il 29 dicembre 2026.
+The project is in development. Version 1.0 is planned for January 2027, with the feature freeze on 29 December 2026.
 
-**Già funzionante:**
-- Finestra di gioco con titolo e sottotitolo
-- Pianeta con alone, oceano e terre
-- Luna con sfumature e crateri
-- Campo di stelle casuali (alcune più luminose)
-- Tre comete con code sfumate
-- Anello orbitale attorno al pianeta
+**Working so far:**
+- Game window with title and subtitle
+- Terra Nova planet drawn with an image (texture)
+- Moon drawn with an image (texture)
+- Random star field (some brighter than others), generated at every launch
+- Three comets with soft tails
+- Orbit ring around the planet
+- Main menu with three buttons: Play, Settings, Catalog (not clickable yet)
+- "Credits" label in the top-right corner
 
-**In programma:**
-- Razzo in orbita attorno al pianeta
-- Ciclo di gioco con fisica (passo temporale fisso)
-- Costruzione del razzo (BUILD), con stadi, serbatoi e moduli della capsula
-- Atmosfera, calore e rientro
-- Schermata di risultati e menu principale
+**Planned:**
+- Clickable menu buttons
+- Rocket in orbit around the planet
+- Game loop with physics (fixed time step)
+- Rocket building (BUILD), with stages, tanks and capsule modules
+- Atmosphere, heat and re-entry
+- Results screen
 
-## Come aprire il progetto
+## How to open the project
 
-Requisiti:
+Requirements:
 - Windows
-- Visual Studio con il carico di lavoro "Sviluppo desktop con C++"
-- Il file `immediate2d.h` nella cartella del progetto
+- Visual Studio with the "Desktop development with C++" workload
+- The `immediate2d.h` file and the `terra_nova.png` and `moon.png` images in the project's working folder
 
-Passi:
-1. Apri `orbitaZero.slnx` con Visual Studio.
-2. Verifica che il progetto sia impostato come applicazione Windows: **Proprietà → Linker → Sistema → Sottosistema → Windows**.
-3. Premi **F5** (o il pulsante verde) per compilare ed eseguire.
+Steps:
+1. Open the Visual Studio solution (`orbita-zero.slnx`).
+2. Check that the project is set up as a Windows application: **Properties → Linker → System → SubSystem → Windows**.
+3. Check that the **Working Directory** (Properties → Debugging → Working Directory) is the folder that contains the PNG images, otherwise the images will not load.
+4. Press **F5** (or the green button) to build and run.
 
-## Controlli previsti
+## Planned controls
 
-| Tasto | Azione |
+| Key | Action |
 |---|---|
-| W / S | Acceleratore su / giù |
-| Z / X | Acceleratore massimo / spegnimento motori |
-| A / D | Ruota il razzo a sinistra / destra (1° per pressione) |
-| Spazio | Stadio successivo / apri il paracadute |
-| , / . | Accelerazione del tempo giù / su |
-| M | Cambia vista (volo / mappa) |
-| P | Pausa |
-| Esc | Abbandona e torna ai risultati |
+| W / S | Throttle up / down |
+| Z / X | Full throttle / engine cut-off |
+| A / D | Rotate the rocket left / right (1° per press) |
+| Space | Next stage / open the parachute |
+| , / . | Time acceleration down / up |
+| M | Change view (flight / map) |
+| P | Pause |
+| Esc | Give up and go back to the results |
 
-I controlli sono tutti a pressione singola, perché la libreria non rileva i tasti tenuti premuti.
+All controls are single-press, because the library does not detect keys that are held down.
 
-## Struttura del progetto
+## Project structure
 
-- `OrbitaZero/` — codice sorgente del gioco
-- `immediate2d.h` — libreria grafica usata dal progetto
-- `PLAN.md` — progettazione, numeri e regole del gioco
-- `orbitaZero.slnx` — soluzione di Visual Studio
+- `orbita-zero/` — game source code (`orbita-zero.cpp`) and Visual Studio project files
+- `terra_nova.png`, `moon.png` — planet and Moon images
+- `immediate2d.h` — graphics library used by the project
+- `Roadmap` — week-by-week work plan
+- `README.md` — this file
 
-## Autori
+## Authors
 
 - Galtarossa Mattia
