@@ -47,6 +47,10 @@ int stars[starsNumber][3];
 //matrix of the comets positions
 int comets[8][4] = { { 240, 210, 2 ,1 },{ 230, 110, 2, 1 },{ 1000, 120, 2 ,1 },{ 260, 420, 2, 1 },{ 420, 300, 2, 1 },{ 600, 430, 2, 1 },{ 1060, 260, 2, 1 },{ 180, 560, 2, 1 } };
 
+//images variables
+Image terraNova;
+Image moon;
+
 void run() {
 	//color background
 	Clear(Background);
@@ -59,6 +63,9 @@ void run() {
 		//random brightness of stars
 		stars[i][2] = RandomInt(0, 9);
 	}
+
+	terraNova = LoadImage("terra_nova.png");
+	moon = LoadImage("moon.png");
 
 	//comets
 	while (true) {
@@ -122,38 +129,12 @@ void DrawComet(int headX, int headY)
 
 void DrawMoon()
 {
-	DrawCircle(780, 330, 115, MoonEdge);
-	DrawCircle(780, 330, 110, MoonMid);
-	DrawCircle(780, 330, 105, MoonLight);
-	DrawCircle(780, 330, 100, MoonGrey);
-	DrawCircle(760, 280, 25, MoonCraterRim);
-	DrawCircle(760, 280, 20, MoonCrater);
-	DrawCircle(760, 280, 10, MoonCraterDark);
-	DrawCircle(830, 330, 45, MoonCraterRim);
-	DrawCircle(830, 330, 40, MoonCrater);
-	DrawCircle(830, 330, 30, MoonCraterDark);
-	DrawCircle(740, 380, 35, MoonCraterRim);
-	DrawCircle(740, 380, 30, MoonCrater);
-	DrawCircle(740, 380, 20, MoonCraterDark);
-	DrawCircle(800, 380, 23, MoonCraterRim);
-	DrawCircle(800, 380, 18, MoonCrater);
-	DrawCircle(800, 380, 8, MoonCraterDark);
-	DrawCircle(790, 250, 17, MoonCraterRim);
-	DrawCircle(790, 250, 12, MoonCrater);
-	DrawCircle(790, 250, 2, MoonCraterDark);
+	DrawImage(665, 215, moon);
 }
 
 void DrawPlanet()
 {
-	DrawCircle(550, 1200, 630, OuterHaze);
-	DrawCircle(550, 1200, 620, MiddleGlow);
-	DrawCircle(550, 1200, 613, GlowBright);
-	DrawCircle(550, 1200, 605, PlanetEdge);
-	DrawCircle(550, 1200, 600, Ocean);
-	DrawCircle(375, 1000, 275, LandForest);
-	DrawCircle(675, 700, 70, LandDesert);
-	DrawCircle(675, 800, 20, LandDesert);
-	DrawCircle(750, 775, 30, LandDesert);
+	DrawImage(-50, 600, terraNova);
 
 	//Terra Nova's orbit
 	DrawCircle(550, 1200, 670, Transparent, LineDim);
