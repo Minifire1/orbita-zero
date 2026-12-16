@@ -34,6 +34,13 @@ static const Color LineDim = MakeColor(40, 55, 80);
 static const Color TailFaint = MakeColor(50, 70, 100);
 static const Color TailMid = MakeColor(90, 120, 160);
 static const Color TailBright = MakeColor(160, 190, 230);
+static const Color DustWarm = MakeColor(220, 200, 160);
+static const Color DustFade = MakeColor(150, 130, 110);
+static const Color IonBright = MakeColor(80, 160, 255);
+static const Color IonFade = MakeColor(40, 90, 180);
+static const Color CometHalo = MakeColor(60, 70, 95);
+static const Color CometGlow = MakeColor(150, 170, 210);
+static const Color CometCore = MakeColor(235, 245, 255);
 //buttons colors
 static const Color ButtonFill = MakeColor(10, 40, 18);
 static const Color ButtonOutline = MakeColor(51, 255, 102);
@@ -97,8 +104,8 @@ void run() {
 	for (int i = 0; i < cometsNumber; i++) {
 		comets[i][0] = RandomInt(0, IMM2D_WIDTH);		//random position of comets on x
 		comets[i][1] = RandomInt(0, IMM2D_HEIGHT);		//random position of comets on y
-		comets[i][2] = 2;							//horizontal speed
-		comets[i][3] = 1;							//vertical speed
+		comets[i][2] = -2;							//horizontal speed
+		comets[i][3] = -1;							//vertical speed
 	}
 
 	//menu music
@@ -120,13 +127,13 @@ void run() {
 			//moves the comets on y
 			comets[i][1] = comets[i][1] + comets[i][3];
 
-			if (comets[i][1] - 73 > IMM2D_HEIGHT) {
-				comets[i][1] = -73;
+			if (comets[i][1] + 73 < 0) {
+				comets[i][1] = IMM2D_HEIGHT;
 			}
 
 			//checks if the comets have arrived to the edge
-			if (comets[i][0] - 170 > IMM2D_WIDTH) {
-				comets[i][0] = -170;
+			if (comets[i][0] + 170 < 0) {
+				comets[i][0] = IMM2D_WIDTH;
 			}
 		}
 
@@ -168,7 +175,6 @@ void run() {
 		//checks what to draw based on the screen it's on
 		if (screen == 0) {
 			DrawStars();
-			DrawComets();
 			DrawMoon();
 			DrawPlanet();
 			DrawOss(ossCenter[0], ossCenter[1]);
@@ -223,11 +229,28 @@ void DrawComets()
 
 void DrawComet(int headX, int headY)
 {
-	DrawLine(headX - 170, headY - 73, headX, headY, 5, TailFaint);
-	DrawLine(headX - 155, headY - 66, headX, headY, 3, TailMid);
-	DrawLine(headX - 140, headY - 60, headX, headY, 1, TailBright);
-	DrawCircle(headX, headY, 2, TailMid);
+	for (int k = 0; k < 5; k++) {
+		int startX = headX + 40 * k;
+		int startY = headY + 17 * k + 1 * k * k;
+		int endX = headX + 40 * (k + 1);
+		int endY = headY + 17 * (k + 1) + 1 * (k + 1) * (k + 1);
+		Color cometColor =  DustFade;
+		if (k < 3) {
+			cometColor = DustWarm;
+		}
+		else {
+			cometColor = DustFade;
+		}
+		DrawLine(startX, startY, endX, endY, 3 - k / 2, cometColor);
+	}
+
+	DrawLine(headX, headY, headX + 170, headY + 73, 3, IonFade);
+	DrawLine(headX, headY, headX + 90, headY + 39, 1, IonFade);
+	DrawCircle(headX, headY, 9, CometHalo);
+	DrawCircle(headX, headY, 5, CometGlow);
+	DrawCircle(headX, headY, 3, CometCore);
 	DrawCircle(headX, headY, 1, White);
+
 }
 
 void DrawMoon()
