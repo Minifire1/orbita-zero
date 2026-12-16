@@ -92,6 +92,29 @@ void run() {
 			DrawButtons();
 		}
 
+		//checks if the player clicked one of the buttons
+		if (LeftMousePressed()) {
+			int mouseX = MouseX();
+			int mouseY = MouseY();
+
+			//checks if the player clicked on the "Play" button
+			if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 280 && mouseY <= 280 + 60) {
+				DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+			}
+			//checks if the player clicked on the "Settings" button
+			else if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 360 && mouseY <= 360 + 60) {
+				DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+			}
+			//checks if the player clicked on the "Catalog" button
+			else if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 440 && mouseY <= 440 + 60) {
+				DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+			}
+			//checks if the player clicked on the "Credits" text
+			else if (mouseX >= 1010 && mouseX <= 1010 + 80 && mouseY >= 13 && mouseY <= 13 + 14) {
+				DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+			}
+		}
+
 		Present();
 		Wait(30);
 	}
