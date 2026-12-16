@@ -46,30 +46,32 @@ Image moon;
 int screen = 0;
 
 void run() {
-	//color background
-	Clear(Background);
-
-	//stars
-	for (int i = 0; i < starsNumber; i++) {
-		stars[i][0] = RandomInt(0, IMM2D_WIDTH);			//how many stars on x
-		stars[i][1] = RandomInt(0, IMM2D_HEIGHT);		//how many stars on y
-
-		//random brightness of stars
-		stars[i][2] = RandomInt(0, 9);
-	}
-
-	for (int i = 0; i < cometsNumber; i++) {
-		comets[i][0] = RandomInt(0, IMM2D_WIDTH);
-		comets[i][1] = RandomInt(0, IMM2D_HEIGHT);
-		comets[i][2] = 2;
-		comets[i][3] = 1;
-	}
 
 	//images declaration
 	terraNova = LoadImage("terra_nova.png");
 	moon = LoadImage("moon.png");
 
-	//comets
+	//background color
+	Clear(Background);
+
+	//random generation of the stars
+	for (int i = 0; i < starsNumber; i++) {
+		stars[i][0] = RandomInt(0, IMM2D_WIDTH);		//random genaration of stars on x
+		stars[i][1] = RandomInt(0, IMM2D_HEIGHT);		//random generation of stars on y
+
+		//random brightness of stars
+		stars[i][2] = RandomInt(0, 9);
+	}
+
+	//comets random positions
+	for (int i = 0; i < cometsNumber; i++) {
+		comets[i][0] = RandomInt(0, IMM2D_WIDTH);		//random position of comets on x
+		comets[i][1] = RandomInt(0, IMM2D_HEIGHT);		//random position of comets on y
+		comets[i][2] = 2;							//horizontal speed
+		comets[i][3] = 1;							//vertical speed
+	}
+
+	//comets movement
 	while (true) {
 		Clear(Background);
 
@@ -84,7 +86,7 @@ void run() {
 				comets[i][1] = -73;
 			}
 
-			//checks if the comets arrived to the edge
+			//checks if the comets have arrived to the edge
 			if (comets[i][0] - 170 > IMM2D_WIDTH) {
 				comets[i][0] = -170;
 			}
