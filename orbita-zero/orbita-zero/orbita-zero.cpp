@@ -23,7 +23,7 @@ void credits();
 void DrawOss(int centerX, int centerY);
 
 //colors creation
-static const Color Background = MakeColor(2, 3, 8);
+static const Color Background = MakeColor(2, 4, 14);
 //title colors
 static const Color Orange = MakeColor(255, 122, 26);
 static const Color NicerCyan = MakeColor(127, 211, 255);
@@ -35,9 +35,9 @@ static const Color TailFaint = MakeColor(50, 70, 100);
 static const Color TailMid = MakeColor(90, 120, 160);
 static const Color TailBright = MakeColor(160, 190, 230);
 //buttons colors
-static const Color ButtonFill = MakeColor(8, 22, 38);
-static const Color ButtonOutline = MakeColor(127, 211, 255);
-static const Color ButtonText = MakeColor(190, 235, 255);
+static const Color ButtonFill = MakeColor(10, 40, 18);
+static const Color ButtonOutline = MakeColor(51, 255, 102);
+static const Color ButtonText = MakeColor(51, 255, 102);
 //station colors
 static const Color StationBody = MakeColor(190, 198, 210);
 static const Color StationLight = MakeColor(235, 240, 245);
@@ -50,6 +50,7 @@ static const Color Gold = MakeColor(205, 165, 60);
 static const Color RadiatorWhite = MakeColor(240, 242, 245);
 static const Color DockRing = MakeColor(200, 205, 212);
 static const Color DockGrey = MakeColor(150, 155, 165);
+static const Color scanLines = MakeColor(8, 12, 30);
 
 //stars arrays
 const int starsNumber = 300;
@@ -106,6 +107,11 @@ void run() {
 	//comets movement
 	while (true) {
 		Clear(Background);
+
+		//scanlines
+		for (int y = 0; y < IMM2D_HEIGHT; y = y + 4) {
+			DrawLine(0, y, IMM2D_WIDTH, y, 1, scanLines);
+		}
 
 		for (int i = 0; i < cometsNumber; i++)
 		{
