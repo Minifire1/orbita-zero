@@ -6,6 +6,10 @@
 
 #include "immediate2d.h"
 #include <cmath>
+#include <windows.h>
+#include <mmsystem.h>
+
+#pragma comment(lib, "winmm.lib")
 
 //functions
 void DrawStars();
@@ -96,6 +100,9 @@ void run() {
 		comets[i][3] = 1;							//vertical speed
 	}
 
+	//menu music
+	PlaySound(L"menu_music.wav", NULL, SND_FILENAME | SND_ASYNC | SND_LOOP);
+
 	//comets movement
 	while (true) {
 		Clear(Background);
@@ -177,7 +184,7 @@ void run() {
 		}
 
 		//oss
-		ossAngle = ossAngle + 0.001;
+		ossAngle = ossAngle + 0.0005;
 		ossCenter[0] = 550 + (640 * cos(ossAngle));
 		ossCenter[1] = 1200 + (640 * sin(ossAngle));
 
