@@ -14,6 +14,7 @@ void DrawMoon();
 void DrawPlanet();
 void DrawTitle();
 void DrawButtons();
+void credits();
 
 //colors creation
 static const Color Background = MakeColor(2, 3, 8);
@@ -92,37 +93,58 @@ void run() {
 			}
 		}
 
-		DrawStars();
-		DrawComets();
-		DrawMoon();
-		DrawPlanet();
-		DrawTitle();
-
-		if (screen == 0) {
-			DrawButtons();
-		}
+		DrawButtons();
 
 		//checks if the player clicked one of the buttons
 		if (LeftMousePressed()) {
+
 			int mouseX = MouseX();
 			int mouseY = MouseY();
 
-			//checks if the player clicked on the "Play" button
-			if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 280 && mouseY <= 280 + 60) {
-				DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+			if (screen == 0) {
+				//checks if the player clicked on the "Play" button
+				if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 280 && mouseY <= 280 + 60) {
+					DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+					screen = 1;
+				}
+				//checks if the player clicked on the "Settings" button
+				else if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 360 && mouseY <= 360 + 60) {
+					DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+					screen = 2;
+				}
+				//checks if the player clicked on the "Catalog" button
+				else if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 440 && mouseY <= 440 + 60) {
+					DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+					screen = 3;
+				}
+				//checks if the player clicked on the "Credits" text
+				else if (mouseX >= 1010 && mouseX <= 1010 + 80 && mouseY >= 13 && mouseY <= 13 + 14) {
+					DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+					screen = 4;
+				}
 			}
-			//checks if the player clicked on the "Settings" button
-			else if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 360 && mouseY <= 360 + 60) {
-				DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
-			}
-			//checks if the player clicked on the "Catalog" button
-			else if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 440 && mouseY <= 440 + 60) {
-				DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
-			}
-			//checks if the player clicked on the "Credits" text
-			else if (mouseX >= 1010 && mouseX <= 1010 + 80 && mouseY >= 13 && mouseY <= 13 + 14) {
-				DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
-			}
+		}
+
+		if (screen == 0) {
+			DrawStars();
+			DrawComets();
+			DrawMoon();
+			DrawPlanet();
+			DrawTitle();
+			DrawButtons();
+		}
+		else if (screen == 1) {
+
+		}
+		else if (screen == 2) {
+
+		}
+		else if (screen == 3) {
+
+		}
+		else if (screen == 4) {
+			credits();
+			DrawString(100, 725, "Return", "Consolas", 15, ButtonText, true);
 		}
 
 		Present();
@@ -171,7 +193,7 @@ void DrawPlanet()
 	DrawImage(-50, 600, terraNova);
 
 	//Terra Nova's orbit
-	DrawCircle(550, 1200, 670, Transparent, LineDim);
+	DrawCircle(550, 1200, 640, Transparent, LineDim);
 }
 
 void DrawTitle()
@@ -198,4 +220,12 @@ void DrawButtons()
 
 	//credits button
 	DrawString(1050, 10, "Credits", "Consolas", 14, ButtonText, true);
+}
+
+void credits()
+{
+	Clear(Background);
+	DrawString(300, 100, "This game was created thanks to", "Consolas", 20, ButtonText, false);
+	DrawString(300, 250, "Developer - Mattia Galtarossa (Minifire1)", "Consolas", 15, ButtonText, false);
+	DrawString(300, 280, "Tech Lead - Claude Code", "Consolas", 15, ButtonText, false);
 }
