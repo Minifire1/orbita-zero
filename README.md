@@ -1,67 +1,133 @@
 # Orbita Zero
 
 A 2D rocket and space-industry game written in C++ with the `immediate2d.h` library.
+Build rockets and probes, launch them into orbit around **Terra Nova**, take photos,
+collect data, and bring them home — by radio relay or by landing.
 
-The player builds rockets and probes, launches them into orbit around the planet **Terra Nova**, takes photos, collects data and brings it back home, by radio or by landing.
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=c%2b%2b&logoColor=white)]()
+[![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)]()
+[![Status: In Development](https://img.shields.io/badge/status-in%20development-orange)]()
 
-## Project status
+## Overview
 
-The project is in development. Version 1.0 is planned for January 2027, with the feature freeze on 29 December 2026.
+Orbita Zero is a 2D reinterpretation of a space-flight simulator. The player
+constructs multi-stage rockets, launches them, achieves orbit, deploys probes or
+capsules, and recovers the payload. The game loop covers the full mission:
+build, launch, orbit, operate, and return.
 
-**Working so far:**
+## Project Status
+
+| Item | Value |
+|:---|:---|
+| Current version | 0.0.1 |
+| Feature freeze | 29 December 2026 |
+| Target 1.0 release | January 2027 |
+
+### Shipped (v0.0.1)
+
 - Game window with title and subtitle
-- Terra Nova planet drawn with an image (texture)
-- Moon drawn with an image (texture)
-- Random star field (some brighter than others), generated at every launch
-- Three comets with soft tails
-- Orbit ring around the planet
-- Main menu with three buttons: Play, Settings, Catalog (not clickable yet)
-- "Credits" label in the top-right corner
+- Planet with atmospheric halo, oceans, and landmasses
+- Moon with shading and craters
+- Procedural star field (variable brightness)
+- Three comets with gradient tails
+- Orbital ring around the planet
 
-**Planned:**
-- Clickable menu buttons
-- Rocket in orbit around the planet
-- Game loop with physics (fixed time step)
-- Rocket building (BUILD), with stages, tanks and capsule modules
-- Atmosphere, heat and re-entry
-- Results screen
+## Roadmap
 
-## How to open the project
+### M1 — Core Rendering & Environment (done)
 
-Requirements:
-- Windows
-- Visual Studio with the "Desktop development with C++" workload
-- The `immediate2d.h` file and the `terra_nova.png` and `moon.png` images in the project's working folder
+| Task | Status |
+|:---|:---:|
+| Game window, title, subtitle | done |
+| Planet rendering (halo, oceans, land) | done |
+| Moon with shading and craters | done |
+| Procedural star field | done |
+| Comet rendering (3, gradient tails) | done |
+| Orbital ring | done |
 
-Steps:
-1. Open the Visual Studio solution (`orbita-zero.slnx`).
-2. Check that the project is set up as a Windows application: **Properties → Linker → System → SubSystem → Windows**.
-3. Check that the **Working Directory** (Properties → Debugging → Working Directory) is the folder that contains the PNG images, otherwise the images will not load.
-4. Press **F5** (or the green button) to build and run.
+### M2 — Physics & Game Loop
 
-## Planned controls
+| Task | Details |
+|:---|:---|
+| Fixed-timestep game loop | Deterministic physics at a fixed Hz, decoupled from render rate |
+| Rocket in orbit | Circular and elliptical orbits around Terra Nova; gravitational model |
+| Thrust model | Main engine + RCS; thrust vector aligned with rocket heading |
+| Stage separation | Sequential stage drops; mass and thrust update on separation |
+| Parachute / descent | Deployable parachute for sub-orbital return; drag model |
+| Time warp | 1x / 4x / 16x / 64x speed toggle |
+
+### M3 — Build Mode
+
+| Task | Details |
+|:---|:---|
+| Build screen UI | Side panel with part list; drag or click to attach |
+| Part catalog | Stages (fuel tank + engine), fairing, capsule, probe core, parachute, RCS |
+| Stack rules | Parts attach in a vertical stack; center-of-mass calculation |
+| Mass / thrust / Isp per part | Each part has fixed values; total computed on the fly |
+| Save / load designs | Persist rocket configurations to disk |
+
+### M4 — Atmosphere, Reentry & Heat
+
+| Task | Details |
+|:---|:---|
+| Atmospheric density model | Exponential falloff with altitude |
+| Aerodynamic drag | Drag force proportional to density, velocity squared, and cross-section |
+| Reentry heating | Kinetic energy converted to heat; visual glow; thermal failure threshold |
+| Reentry corridor | Player must manage angle of entry to survive |
+
+### M5 — Mission Operations
+
+| Task | Details |
+|:---|:---|
+| Probe deployment | Detach probe core in orbit; autonomous orbit |
+| Photo / data collection | Probe captures data while in range of a surface region |
+| Radio relay | Transmit data to ground without landing (requires line-of-sight) |
+| Capsule landing | Powered or parachute-assisted landing; splashdown on oceans |
+| Mission results screen | Score, data collected, photos, distance, time |
+
+### M6 — UI & Polish
+
+| Task | Details |
+|:---|:---|
+| Main menu | New game, load, quit |
+| HUD | Altitude, velocity, fuel, G-force, time |
+| Map view | Top-down orbital view with trajectory prediction |
+| Flight view | Chased camera behind the rocket |
+| Pause / abort | Pause (P), abort to results (Esc) |
+| Sound (optional) | Engine, separation, reentry, UI |
+
+### M7 — Release
+
+| Task | Details |
+|:---|:---|
+| Feature freeze | 29 December 2026 |
+| Bug-fix window | 30 Dec – 15 Jan |
+| v1.0 tag & release | January 2027 |
+
+## Requirements
+
+- **OS:** Windows 10/11
+- **IDE:** Visual Studio (workload: "Desktop development with C++")
+- **Library:** `immediate2d.h` in the project folder
+
+## Build & Run
+
+1. Open `orbitaZero.slnx` in Visual Studio.
+2. Confirm the project subsystem is set to Windows:
+   **Project Properties → Linker → System → SubSystem → Windows**
+3. Press **F5** (or the green Run button) to build and launch.
+
+## Controls
 
 | Key | Action |
-|---|---|
+|:---:|:---|
 | W / S | Throttle up / down |
-| Z / X | Full throttle / engine cut-off |
-| A / D | Rotate the rocket left / right (1° per press) |
-| Space | Next stage / open the parachute |
-| , / . | Time acceleration down / up |
-| M | Change view (flight / map) |
+| Z / X | Max throttle / engines off |
+| A / D | Rotate left / right (1 degree per press) |
+| Space | Next stage / deploy parachute |
+| , / . | Time warp down / up |
+| M | Toggle view (flight / map) |
 | P | Pause |
-| Esc | Give up and go back to the results |
+| Esc | Abort and return to results |
 
-All controls are single-press, because the library does not detect keys that are held down.
-
-## Project structure
-
-- `orbita-zero/` — game source code (`orbita-zero.cpp`) and Visual Studio project files
-- `terra_nova.png`, `moon.png` — planet and Moon images
-- `immediate2d.h` — graphics library used by the project
-- `Roadmap` — week-by-week work plan
-- `README.md` — this file
-
-## Authors
-
-- Galtarossa Mattia
+> All controls are single-press; `immediate2d.h` does not report held keys.
