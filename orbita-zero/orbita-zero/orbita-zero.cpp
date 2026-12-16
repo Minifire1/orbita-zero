@@ -48,6 +48,9 @@ int screen = 0;
 
 void run() {
 
+	//double buffer
+	UseDoubleBuffering(true);
+
 	//images declaration
 	terraNova = LoadImage("terra_nova.png");
 	moon = LoadImage("moon.png");
