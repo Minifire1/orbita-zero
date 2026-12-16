@@ -35,7 +35,8 @@ const int starsNumber = 300;
 int stars[starsNumber][3];
 
 //matrix of the comets positions
-int comets[8][4] = { { 240, 210, 2 ,1 },{ 230, 110, 2, 1 },{ 1000, 120, 2 ,1 },{ 260, 420, 2, 1 },{ 420, 300, 2, 1 },{ 600, 430, 2, 1 },{ 1060, 260, 2, 1 },{ 180, 560, 2, 1 } };
+const int cometsNumber = 8;
+int comets[cometsNumber][4];
 
 //images variables
 Image terraNova;
@@ -55,6 +56,13 @@ void run() {
 
 		//random brightness of stars
 		stars[i][2] = RandomInt(0, 9);
+	}
+
+	for (int i = 0; i < cometsNumber; i++) {
+		comets[i][0] = RandomInt(0, IMM2D_WIDTH);
+		comets[i][1] = RandomInt(0, IMM2D_HEIGHT);
+		comets[i][2] = 2;
+		comets[i][3] = 1;
 	}
 
 	//images declaration
@@ -137,7 +145,7 @@ void DrawStars()
 
 void DrawComets()
 {
-	for (int i = 0; i < 8; i++) {
+	for (int i = 0; i < cometsNumber; i++) {
 		DrawComet(comets[i][0], comets[i][1]);
 	}
 }
