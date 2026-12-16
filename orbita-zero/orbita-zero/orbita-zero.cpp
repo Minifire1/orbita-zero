@@ -146,27 +146,28 @@ void run() {
 			if (screen == 0) {
 				//checks if the player clicked on the "Play" button
 				if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 280 && mouseY <= 280 + 60) {
-					DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+					PlaySound(NULL, NULL, 0);
 					screen = 1;
 				}
 				//checks if the player clicked on the "Settings" button
 				else if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 360 && mouseY <= 360 + 60) {
-					DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+					PlaySound(NULL, NULL, 0);
 					screen = 2;
 				}
 				//checks if the player clicked on the "Catalog" button
 				else if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 440 && mouseY <= 440 + 60) {
-					DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+					PlaySound(NULL, NULL, 0);
 					screen = 3;
 				}
 				//checks if the player clicked on the "Credits" text
 				else if (mouseX >= 1010 && mouseX <= 1010 + 80 && mouseY >= 13 && mouseY <= 13 + 14) {
-					DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
+					PlaySound(L"credits_music.wav", NULL, SND_FILENAME | SND_ASYNC | SND_LOOP);
 					screen = 4;
 				}
 			}
 			if (screen == 4) {
 				if (mouseX >= 70 && mouseX <= 70 + 50 && mouseY >= 725 && mouseY <= 725 + 20) {
+					PlaySound(L"menu_music.wav", NULL, SND_FILENAME | SND_ASYNC | SND_LOOP);
 					screen = 0;
 				}
 			}
@@ -185,10 +186,10 @@ void run() {
 
 		}
 		else if (screen == 2) {
-
+			
 		}
 		else if (screen == 3) {
-
+			
 		}
 		else if (screen == 4) {
 			credits();
