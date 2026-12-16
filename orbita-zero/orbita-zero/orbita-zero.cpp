@@ -82,11 +82,11 @@ void run() {
 			}
 		}
 
+		DrawStars();
 		DrawComets();
 		DrawMoon();
 		DrawPlanet();
 		DrawTitle();
-		DrawStars();
 
 		if (screen == 0) {
 			DrawButtons();
