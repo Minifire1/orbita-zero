@@ -5,6 +5,7 @@
 #define IMM2D_SCALE 1
 
 #include "immediate2d.h"
+#include <cmath>
 
 //functions
 void DrawStars();
@@ -15,19 +16,36 @@ void DrawPlanet();
 void DrawTitle();
 void DrawButtons();
 void credits();
+void DrawOss(int centerX, int centerY);
 
 //colors creation
 static const Color Background = MakeColor(2, 3, 8);
+//title colors
 static const Color Orange = MakeColor(255, 122, 26);
 static const Color NicerCyan = MakeColor(127, 211, 255);
+//stars and orbits colors
 static const Color StarDim = MakeColor(128, 129, 131);
 static const Color LineDim = MakeColor(40, 55, 80);
+//comets colors
 static const Color TailFaint = MakeColor(50, 70, 100);
 static const Color TailMid = MakeColor(90, 120, 160);
 static const Color TailBright = MakeColor(160, 190, 230);
+//buttons colors
 static const Color ButtonFill = MakeColor(8, 22, 38);
 static const Color ButtonOutline = MakeColor(127, 211, 255);
 static const Color ButtonText = MakeColor(190, 235, 255);
+//station colors
+static const Color StationBody = MakeColor(190, 198, 210);
+static const Color StationLight = MakeColor(235, 240, 245);
+static const Color PanelBlue = MakeColor(20, 45, 90);
+static const Color PanelLine = MakeColor(60, 100, 160);
+static const Color WindowLight = MakeColor(255, 220, 140);
+static const Color MetalDark = MakeColor(95, 100, 110);
+static const Color MetalLight = MakeColor(215, 220, 228);
+static const Color Gold = MakeColor(205, 165, 60);
+static const Color RadiatorWhite = MakeColor(240, 242, 245);
+static const Color DockRing = MakeColor(200, 205, 212);
+static const Color DockGrey = MakeColor(150, 155, 165);
 
 //stars arrays
 const int starsNumber = 300;
@@ -45,6 +63,8 @@ Image moon;
 
 //screen variables
 int screen = 0;
+float ossAngle = 3.8;
+int ossCenter[2];
 
 
 void run() {
@@ -132,11 +152,13 @@ void run() {
 			}
 		}
 
+		//checks what to draw based on the screen it's on
 		if (screen == 0) {
 			DrawStars();
 			DrawComets();
 			DrawMoon();
 			DrawPlanet();
+			DrawOss(ossCenter[0], ossCenter[1]);
 			DrawTitle();
 			DrawButtons();
 		}
@@ -153,6 +175,11 @@ void run() {
 			credits();
 			DrawString(100, 725, "Return", "Consolas", 15, ButtonText, true);
 		}
+
+		//oss
+		ossAngle = ossAngle + 0.001;
+		ossCenter[0] = 550 + (640 * cos(ossAngle));
+		ossCenter[1] = 1200 + (640 * sin(ossAngle));
 
 		Present();
 		Wait(30);
@@ -193,6 +220,9 @@ void DrawComet(int headX, int headY)
 void DrawMoon()
 {
 	DrawImage(665, 215, moon);
+
+	//moon's orbit
+	DrawCircle(780, 330, 135, Transparent, LineDim);
 }
 
 void DrawPlanet()
@@ -235,4 +265,60 @@ void credits()
 	DrawString(300, 100, "This game was created thanks to", "Consolas", 20, ButtonText, false);
 	DrawString(300, 250, "Developer - Mattia Galtarossa (Minifire1)", "Consolas", 15, ButtonText, false);
 	DrawString(300, 280, "Tech Lead - Claude Code", "Consolas", 15, ButtonText, false);
+}
+
+void DrawOss(int centerX, int centerY)
+{
+	//oss left solar panels
+	DrawRectangle(centerX - 50, centerY - 6, 23, 12, PanelBlue);
+	DrawRectangle(centerX - 50, centerY - 6, 23, 12, Transparent, MetalLight);
+	//oss right solar panels
+	DrawRectangle(centerX + 27, centerY - 6, 23, 12, PanelBlue);
+	DrawRectangle(centerX + 27, centerY - 6, 23, 12, Transparent, MetalLight);
+	//left strut
+	DrawLine(centerX - 15, centerY, centerX - 27, centerY, 1, MetalDark);
+	//right strut
+	DrawLine(centerX + 15, centerY, centerX + 27, centerY, 1, MetalDark);
+	//hub
+	DrawRectangle(centerX - 15, centerY - 4, 30, 8, StationBody);
+	DrawRectangle(centerX - 15, centerY + 2, 30, 2, MetalDark);
+	//hub stripe
+	DrawRectangle(centerX - 15, centerY - 4, 30, 2, StationLight);
+	//hub rivets
+	DrawPixel(centerX - 10, centerY - 2, MetalLight);
+	DrawPixel(centerX - 5, centerY - 2, MetalLight);
+	DrawPixel(centerX + 5, centerY - 2, MetalLight);
+	DrawPixel(centerX + 10, centerY - 2, MetalLight);
+	//lab module
+	DrawRectangle(centerX - 24, centerY - 4, 9, 7, StationBody);
+	DrawRectangle(centerX - 24, centerY - 4, 9, 2, Gold);
+	DrawRectangle(centerX - 24, centerY + 3, 9, 1, MetalDark);
+	//habitat module
+	DrawRectangle(centerX + 15, centerY - 4, 9, 7, StationBody);
+	DrawRectangle(centerX + 15, centerY - 4, 9, 2, Gold);
+	DrawRectangle(centerX + 15, centerY + 3, 9, 1, MetalDark);
+	//left radiator
+	DrawRectangle(centerX - 9, centerY + 4, 2, 6, RadiatorWhite);
+	DrawRectangle(centerX - 9, centerY + 7, 2, 1, MetalDark);
+	//right radiator
+	DrawRectangle(centerX + 7, centerY + 4, 2, 6, RadiatorWhite);
+	DrawRectangle(centerX + 7, centerY + 7, 2, 1, MetalDark);
+	//antenna
+	DrawLine(centerX, centerY - 4, centerX, centerY - 13, 1, StationLight);
+	DrawCircle(centerX, centerY - 13, 1, White);
+	DrawLine(centerX -2, centerY - 10, centerX + 2, centerY - 10, 1, MetalLight);
+	//docking port
+	DrawCircle(centerX, centerY + 4, 4, MetalDark);
+	DrawCircle(centerX, centerY + 4, 3, DockRing);
+	DrawCircle(centerX, centerY + 4, 2, DockGrey);
+	DrawRectangle(centerX - 3, centerY + 7, 6, 2, MetalDark);
+	//windows
+	DrawPixel(centerX -22, centerY -2, WindowLight);
+	DrawPixel(centerX - 19, centerY - 2, WindowLight);
+	DrawPixel(centerX - 22, centerY + 1, WindowLight);
+	DrawPixel(centerX - 19, centerY + 1, WindowLight);
+	DrawPixel(centerX + 17, centerY - 2, WindowLight);
+	DrawPixel(centerX + 20, centerY - 2, WindowLight);
+	DrawPixel(centerX + 17, centerY + 1, WindowLight);
+	DrawPixel(centerX + 20, centerY + 1, WindowLight);
 }
