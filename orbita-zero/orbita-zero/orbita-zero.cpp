@@ -46,6 +46,7 @@ Image moon;
 //screen variables
 int screen = 0;
 
+
 void run() {
 
 	//double buffer
@@ -96,13 +97,11 @@ void run() {
 			}
 		}
 
-		DrawButtons();
+		int mouseX = MouseX();
+		int mouseY = MouseY();
 
 		//checks if the player clicked one of the buttons
 		if (LeftMousePressed()) {
-
-			int mouseX = MouseX();
-			int mouseY = MouseY();
 
 			if (screen == 0) {
 				//checks if the player clicked on the "Play" button
@@ -124,6 +123,11 @@ void run() {
 				else if (mouseX >= 1010 && mouseX <= 1010 + 80 && mouseY >= 13 && mouseY <= 13 + 14) {
 					DrawString(10, 10, "bottone premuto", "Calibri", 20, White, true);
 					screen = 4;
+				}
+			}
+			if (screen == 4) {
+				if (mouseX >= 70 && mouseX <= 70 + 50 && mouseY >= 725 && mouseY <= 725 + 20) {
+					screen = 0;
 				}
 			}
 		}
