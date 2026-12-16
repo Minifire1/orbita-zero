@@ -36,7 +36,7 @@ const int starsNumber = 300;
 int stars[starsNumber][3];
 
 //matrix of the comets positions
-const int cometsNumber = 8;
+const int cometsNumber = 15;
 int comets[cometsNumber][4];
 
 //images variables
@@ -76,7 +76,7 @@ void run() {
 	while (true) {
 		Clear(Background);
 
-		for (int i = 0; i < 8; i++)
+		for (int i = 0; i < cometsNumber; i++)
 		{
 			//moves the comets on x
 			comets[i][0] = comets[i][0] + comets[i][2];
