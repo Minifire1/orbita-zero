@@ -56,7 +56,19 @@ static const Color Gold = MakeColor(205, 165, 60);
 static const Color RadiatorWhite = MakeColor(240, 242, 245);
 static const Color DockRing = MakeColor(200, 205, 212);
 static const Color DockGrey = MakeColor(150, 155, 165);
+//scanlines
 static const Color scanLines = MakeColor(8, 12, 30);
+static const Color scanLinesPlay = MakeColor(18, 65, 30);
+//map planets
+static const Color Sun = MakeColor(255, 215, 60);
+static const Color Mercury = MakeColor(165, 160, 155);
+static const Color Venus = MakeColor(235, 200, 130);
+static const Color Earth = MakeColor(65, 145, 235);
+static const Color Mars = MakeColor(215, 85, 60);
+static const Color Jupiter = MakeColor(210, 175, 130);
+static const Color Saturn = MakeColor(230, 210, 150);
+static const Color Uranus = MakeColor(130, 215, 225);
+static const Color Neptune = MakeColor(60, 100, 220);
 
 //stars arrays
 const int starsNumber = 300;
@@ -181,7 +193,36 @@ void run() {
 			DrawButtons();
 		}
 		else if (screen == 1) {
+			Clear(ButtonFill);
 
+			//scanlines
+			for (int y = 0; y < IMM2D_HEIGHT; y = y + 4) {
+				DrawLine(0, y, IMM2D_WIDTH, y, 1, scanLinesPlay);
+			}
+
+			//map
+			DrawRectangle(50, 50, 1000, 700, Background);
+
+			//map planets
+			int sunCenterX = 550;
+			int sunCenterY = 400;
+			DrawCircle(sunCenterX, sunCenterY, 20, Sun);
+			DrawCircle(sunCenterX, sunCenterY, 50, Transparent, LineDim);
+			DrawCircle(sunCenterX + 50, 400, 10, Mercury);
+			DrawCircle(sunCenterX, sunCenterY, 85, Transparent, LineDim);
+			DrawCircle(sunCenterX + 85, 400, 10, Venus);
+			DrawCircle(sunCenterX, sunCenterY, 115, Transparent, LineDim);
+			DrawCircle(sunCenterX + 115, 400, 10, Earth);
+			DrawCircle(sunCenterX, sunCenterY, 150, Transparent, LineDim);
+			DrawCircle(sunCenterX + 150, 400, 10, Mars);
+			DrawCircle(sunCenterX, sunCenterY, 185, Transparent, LineDim);
+			DrawCircle(sunCenterX + 185, 400, 10, Jupiter);
+			DrawCircle(sunCenterX, sunCenterY, 220, Transparent, LineDim);
+			DrawCircle(sunCenterX + 220, 400, 10, Saturn);
+			DrawCircle(sunCenterX, sunCenterY, 255, Transparent, LineDim);
+			DrawCircle(sunCenterX + 255, 400, 10, Uranus);
+			DrawCircle(sunCenterX, sunCenterY, 290, Transparent, LineDim);
+			DrawCircle(sunCenterX + 290, 400, 10, Neptune);
 		}
 		else if (screen == 2) {
 			
@@ -272,15 +313,14 @@ void DrawButtons()
 {
 	//button 1
 	DrawRectangle(400, 280, 300, 60, ButtonFill, ButtonOutline);
-	DrawString(550, 295, "Play", "Consolas", 24, ButtonText, true);
-
+	DrawString(440, 295, "> - Play", "Consolas", 24, ButtonText, false);
 	//button 2
 	DrawRectangle(400, 360, 300, 60, ButtonFill, ButtonOutline);
-	DrawString(550, 375, "Settings", "Consolas", 24, ButtonText, true);
+	DrawString(440, 375, "> - Settings", "Consolas", 24, ButtonText, false);
 
 	//button 3
 	DrawRectangle(400, 440, 300, 60, ButtonFill, ButtonOutline);
-	DrawString(550, 455, "Catalog", "Consolas", 24, ButtonText, true);
+	DrawString(440, 455, "> - Catalog", "Consolas", 24, ButtonText, false);
 
 	//credits button
 	DrawString(1050, 10, "Credits", "Consolas", 14, ButtonText, true);
