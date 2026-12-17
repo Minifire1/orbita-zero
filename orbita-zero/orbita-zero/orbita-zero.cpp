@@ -69,6 +69,9 @@ static const Color Jupiter = MakeColor(210, 175, 130);
 static const Color Saturn = MakeColor(230, 210, 150);
 static const Color Uranus = MakeColor(130, 215, 225);
 static const Color Neptune = MakeColor(60, 100, 220);
+//control panel
+static const Color controlPanelBackground = MakeColor(6, 22, 12);
+static const Color controlPanelGridLines = MakeColor(16, 52, 28);
 
 //stars arrays
 const int starsNumber = 300;
@@ -184,8 +187,15 @@ void run() {
 					screen = 4;
 				}
 			}
+
 			if (screen == 4) {
 				if (mouseX >= 70 && mouseX <= 70 + 50 && mouseY >= 725 && mouseY <= 725 + 20) {
+					PlaySound(L"menu_music.wav", NULL, SND_FILENAME | SND_ASYNC | SND_LOOP);
+					screen = 0;
+				}
+			}
+			if (screen == 1) {
+				if (mouseX >= 850 && mouseX <= 850 + 200 && mouseY >= 700 && mouseY <= 700 + 60) {
 					PlaySound(L"menu_music.wav", NULL, SND_FILENAME | SND_ASYNC | SND_LOOP);
 					screen = 0;
 				}
@@ -201,24 +211,36 @@ void run() {
 			DrawButtons();
 		}
 		else if (screen == 1) {
-			Clear(ButtonFill);
+			Clear(controlPanelBackground);
 
 			//scanlines
 			for (int y = 0; y < IMM2D_HEIGHT; y = y + 4) {
-				DrawLine(0, y, IMM2D_WIDTH, y, 1, scanLinesPlay);
+				DrawLine(0, y, IMM2D_WIDTH, y, 1, controlPanelGridLines);
 			}
 
+			DrawRectangle(10, 10, 1080, 780, Transparent, ButtonOutline);
+			DrawString(30, 18, "NAVIGATION", "Consolas", 16, ButtonText, false);
+
 			//map
-			DrawRectangle(50, 50, 1000, 700, Background);
+			DrawRectangle(30, 50, 620, 700, Background);
 
 			//map planets
-			int sunCenterX = 550;
+			int sunCenterX = 340;
 			int sunCenterY = 400;
 			DrawCircle(sunCenterX, sunCenterY, 20, Sun);
 			for (int i = 0; i < planetNumber; i++) {
+				//moves the planet around its orbit
+				planetAngle[i] = planetAngle[i] + planetSpeed[i];
+				//how far to the left or the right of the center the planet is
+				int planetX = sunCenterX + (int)(cos(planetAngle[i]) * orbitRadius[i]);
+				//how far up or down of the center the planet is
+				int planetY = sunCenterY + (int)(sin(planetAngle[i]) * orbitRadius[i]);
+				//draws the planets and orbits
 				DrawCircle(sunCenterX, sunCenterY, orbitRadius[i], Transparent, LineDim);
-				DrawCircle(sunCenterX + orbitRadius[i], sunCenterY, planetRadius[i], planetColor[i]);
+				DrawCircle(planetX, planetY, planetRadius[i], planetColor[i]);
 			}
+			DrawRectangle(850, 700, 200, 60, ButtonFill, ButtonOutline);
+			DrawString(890, 715, "Return", "Consolas", 24, ButtonText, false);
 		}
 		else if (screen == 2) {
 			
