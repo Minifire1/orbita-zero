@@ -13,11 +13,9 @@
 
 //functions
 void DrawStars();
-void DrawComets();
-void DrawComet(int headX, int headY);
 void DrawMoon();
 void DrawPlanet();
-void DrawButtons();
+void DrawButtons(int mouseX, int mouseY);
 void credits();
 void DrawOss(int centerX, int centerY);
 
@@ -208,7 +206,7 @@ void run() {
 			DrawMoon();
 			DrawPlanet();
 			DrawOss(ossCenter[0], ossCenter[1]);
-			DrawButtons();
+			DrawButtons(mouseX, mouseY);
 		}
 		else if (screen == 1) {
 			Clear(controlPanelBackground);
@@ -278,39 +276,6 @@ void DrawStars()
 	}
 }
 
-void DrawComets()
-{
-	for (int i = 0; i < cometsNumber; i++) {
-		DrawComet(comets[i][0], comets[i][1]);
-	}
-}
-
-void DrawComet(int headX, int headY)
-{
-	for (int k = 0; k < 5; k++) {
-		int startX = headX + 40 * k;
-		int startY = headY + 17 * k + 1 * k * k;
-		int endX = headX + 40 * (k + 1);
-		int endY = headY + 17 * (k + 1) + 1 * (k + 1) * (k + 1);
-		Color cometColor =  DustFade;
-		if (k < 3) {
-			cometColor = DustWarm;
-		}
-		else {
-			cometColor = DustFade;
-		}
-		DrawLine(startX, startY, endX, endY, 3 - k / 2, cometColor);
-	}
-
-	DrawLine(headX, headY, headX + 170, headY + 73, 3, IonFade);
-	DrawLine(headX, headY, headX + 90, headY + 39, 1, IonFade);
-	DrawCircle(headX, headY, 9, CometHalo);
-	DrawCircle(headX, headY, 5, CometGlow);
-	DrawCircle(headX, headY, 3, CometCore);
-	DrawCircle(headX, headY, 1, White);
-
-}
-
 void DrawMoon()
 {
 	DrawImage(665, 215, moon);
@@ -327,18 +292,27 @@ void DrawPlanet()
 	DrawCircle(550, 1200, 640, Transparent, LineDim);
 }
 
-void DrawButtons()
+void DrawButtons(int mouseX, int mouseY)
 {
 	//button 1
 	DrawRectangle(400, 280, 300, 60, ButtonFill, ButtonOutline);
-	DrawString(440, 295, "> - Play", "Consolas", 24, ButtonText, false);
+	DrawString(550, 295, "Play", "Consolas", 24, ButtonText, true);
+	if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 280 && mouseY <= 280 + 60) {
+		DrawString(365, 295, "> ", "Consolas", 24, ButtonText, false);
+	}
 	//button 2
 	DrawRectangle(400, 360, 300, 60, ButtonFill, ButtonOutline);
-	DrawString(440, 375, "> - Settings", "Consolas", 24, ButtonText, false);
+	DrawString(550, 375, "Settings", "Consolas", 24, ButtonText, true);
+	if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 360 && mouseY <= 360 + 60) {
+		DrawString(365, 375, "> ", "Consolas", 24, ButtonText, false);
+	}
 
 	//button 3
 	DrawRectangle(400, 440, 300, 60, ButtonFill, ButtonOutline);
-	DrawString(440, 455, "> - Catalog", "Consolas", 24, ButtonText, false);
+	DrawString(550, 455, "Catalog", "Consolas", 24, ButtonText, true);
+	if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 440 && mouseY <= 440 + 60) {
+		DrawString(365, 455, "> ", "Consolas", 24, ButtonText, false);
+	}
 
 	//credits button
 	DrawString(1050, 10, "Credits", "Consolas", 14, ButtonText, true);
