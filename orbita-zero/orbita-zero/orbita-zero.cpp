@@ -98,6 +98,11 @@ float planetAngle[planetNumber] = { 0.0, 1.2, 2.5, 4.0, 0.7, 3.1, 5.0, 1.9 };
 float planetSpeed[planetNumber] = { 0.045, 0.032, 0.024, 0.018, 0.012, 0.009, 0.006, 0.004 };
 Color planetColor[planetNumber] = { Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune };
 
+const char* planetName[planetNumber] = {"Kerrin", "Ashvel", "Terra Nova", "Rhaxis", "Gorvan", "Sythera", "Ilun", "Dremar"};
+
+int selectedPlanet = -1;
+int planetPosX[planetNumber];
+int planetPosY[planetNumber];
 
 void run() {
 
@@ -166,7 +171,7 @@ void run() {
 			if (screen == 0) {
 				//checks if the player clicked on the "Play" button
 				if (mouseX >= 400 && mouseX <= 400 + 300 && mouseY >= 280 && mouseY <= 280 + 60) {
-					PlaySound(NULL, NULL, 0);
+					PlaySound(L"map_music.wav", NULL, SND_FILENAME | SND_ASYNC | SND_LOOP);
 					screen = 1;
 				}
 				//checks if the player clicked on the "Settings" button
@@ -193,6 +198,15 @@ void run() {
 				}
 			}
 			if (screen == 1) {
+				//checks if the player clicked one of the planets
+				for (int i = 0; i < 8; i++) {
+					int gapX = mouseX - planetPosX[i];
+					int gapY = mouseY - planetPosY[i];
+					if (gapX * gapX + gapY * gapY <= (planetRadius[i] + 4) * (planetRadius[i] + 4)) {
+						selectedPlanet = i;
+					}
+				}
+				//checks if the player clicked the return button
 				if (mouseX >= 850 && mouseX <= 850 + 200 && mouseY >= 700 && mouseY <= 700 + 60) {
 					PlaySound(L"menu_music.wav", NULL, SND_FILENAME | SND_ASYNC | SND_LOOP);
 					screen = 0;
@@ -233,12 +247,39 @@ void run() {
 				int planetX = sunCenterX + (int)(cos(planetAngle[i]) * orbitRadius[i]);
 				//how far up or down of the center the planet is
 				int planetY = sunCenterY + (int)(sin(planetAngle[i]) * orbitRadius[i]);
+				planetPosX[i] = planetX;
+				planetPosY[i] = planetY;
 				//draws the planets and orbits
 				DrawCircle(sunCenterX, sunCenterY, orbitRadius[i], Transparent, LineDim);
 				DrawCircle(planetX, planetY, planetRadius[i], planetColor[i]);
 			}
 			DrawRectangle(850, 700, 200, 60, ButtonFill, ButtonOutline);
 			DrawString(890, 715, "Return", "Consolas", 24, ButtonText, false);
+
+			//shows the details of the clicked planet
+			if (selectedPlanet == 0) {
+				DrawString(680, 60, "Kerrin", "Consolas", 20, ButtonText, false);
+				DrawString(680, 135, "DETAILS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 175, "Type: Rocky", "Consolas", 15, ButtonText, false);
+				DrawString(680, 200, "Distance from the sun: 50.000.000Km", "Consolas", 15, ButtonText, false);
+				DrawString(680, 225, "Year: 88 days", "Consolas", 15, ButtonText, false);
+				DrawString(680, 250, "Day: 176 days", "Consolas", 15, ButtonText, false);
+				DrawString(680, 275, "Gravity: 0.38 g", "Consolas", 15, ButtonText, false);
+				DrawString(680, 300, "Temperature: -180 to 430 C", "Consolas", 15, ButtonText, false);
+				DrawString(680, 325, "Atmosphere: almost none", "Consolas", 15, ButtonText, false);
+				DrawString(680, 350, "Moons: 0", "Consolas", 15, ButtonText, false);
+				DrawString(680, 375, "Main resource: Iron Ore", "Consolas", 15, ButtonText, false);
+				DrawString(680, 400, "Mining rating: 4 of 5", "Consolas", 15, ButtonText, false);
+
+				DrawLine(680, 430, 1050, 430, 2, ButtonText);
+
+				DrawString(680, 445, "MISSIONS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 485, "Status: Unexplored", "Consolas", 15, ButtonText, false);
+				DrawString(680, 510, "Probes sent: 0", "Consolas", 15, ButtonText, false);
+				DrawString(680, 535, "Travel time: 91 days", "Consolas", 15, ButtonText, false);
+				DrawString(680, 560, "Mining sites: 0", "Consolas", 15, ButtonText, false);
+			}
+
 		}
 		else if (screen == 2) {
 			
@@ -253,8 +294,8 @@ void run() {
 
 		//oss
 		ossAngle = ossAngle + 0.0005;
-		ossCenter[0] = 550 + (640 * cos(ossAngle));
-		ossCenter[1] = 1200 + (640 * sin(ossAngle));
+		ossCenter[0] = (int)(550 + (640 * cos(ossAngle)));
+		ossCenter[1] = (int)(1200 + (640 * sin(ossAngle)));
 
 		Present();
 		Wait(30);
