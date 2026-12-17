@@ -89,6 +89,14 @@ int screen = 0;
 float ossAngle = 3.8;
 int ossCenter[2];
 
+//planets orbital data
+const int planetNumber = 8;
+int orbitRadius[planetNumber] = { 50, 85, 115, 150, 185, 220, 255, 290 };
+int planetRadius[planetNumber] = { 5, 8, 9, 7, 15, 13, 11, 11 };
+float planetAngle[planetNumber] = { 0.0, 1.2, 2.5, 4.0, 0.7, 3.1, 5.0, 1.9 };
+float planetSpeed[planetNumber] = { 0.045, 0.032, 0.024, 0.018, 0.012, 0.009, 0.006, 0.004 };
+Color planetColor[planetNumber] = { Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune };
+
 
 void run() {
 
@@ -207,22 +215,10 @@ void run() {
 			int sunCenterX = 550;
 			int sunCenterY = 400;
 			DrawCircle(sunCenterX, sunCenterY, 20, Sun);
-			DrawCircle(sunCenterX, sunCenterY, 50, Transparent, LineDim);
-			DrawCircle(sunCenterX + 50, 400, 10, Mercury);
-			DrawCircle(sunCenterX, sunCenterY, 85, Transparent, LineDim);
-			DrawCircle(sunCenterX + 85, 400, 10, Venus);
-			DrawCircle(sunCenterX, sunCenterY, 115, Transparent, LineDim);
-			DrawCircle(sunCenterX + 115, 400, 10, Earth);
-			DrawCircle(sunCenterX, sunCenterY, 150, Transparent, LineDim);
-			DrawCircle(sunCenterX + 150, 400, 10, Mars);
-			DrawCircle(sunCenterX, sunCenterY, 185, Transparent, LineDim);
-			DrawCircle(sunCenterX + 185, 400, 10, Jupiter);
-			DrawCircle(sunCenterX, sunCenterY, 220, Transparent, LineDim);
-			DrawCircle(sunCenterX + 220, 400, 10, Saturn);
-			DrawCircle(sunCenterX, sunCenterY, 255, Transparent, LineDim);
-			DrawCircle(sunCenterX + 255, 400, 10, Uranus);
-			DrawCircle(sunCenterX, sunCenterY, 290, Transparent, LineDim);
-			DrawCircle(sunCenterX + 290, 400, 10, Neptune);
+			for (int i = 0; i < planetNumber; i++) {
+				DrawCircle(sunCenterX, sunCenterY, orbitRadius[i], Transparent, LineDim);
+				DrawCircle(sunCenterX + orbitRadius[i], sunCenterY, planetRadius[i], planetColor[i]);
+			}
 		}
 		else if (screen == 2) {
 			
