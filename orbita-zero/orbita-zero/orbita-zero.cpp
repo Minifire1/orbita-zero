@@ -17,7 +17,6 @@ void DrawComets();
 void DrawComet(int headX, int headY);
 void DrawMoon();
 void DrawPlanet();
-void DrawTitle();
 void DrawButtons();
 void credits();
 void DrawOss(int centerX, int centerY);
@@ -179,7 +178,6 @@ void run() {
 			DrawMoon();
 			DrawPlanet();
 			DrawOss(ossCenter[0], ossCenter[1]);
-			DrawTitle();
 			DrawButtons();
 		}
 		else if (screen == 1) {
@@ -268,14 +266,6 @@ void DrawPlanet()
 
 	//Terra Nova's orbit
 	DrawCircle(550, 1200, 640, Transparent, LineDim);
-}
-
-void DrawTitle()
-{
-	DrawString(450, 75, "ORBITA", "Impact", 70, White, true);
-	DrawString(700, 75, "ZERO", "Impact", 70, Orange, true);
-
-	DrawString(550, 50, "Colonize the galaxy and beyond", "Impact", 20, NicerCyan, true);
 }
 
 void DrawButtons()
