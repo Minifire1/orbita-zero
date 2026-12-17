@@ -279,6 +279,160 @@ void run() {
 				DrawString(680, 535, "Travel time: 91 days", "Consolas", 15, ButtonText, false);
 				DrawString(680, 560, "Mining sites: 0", "Consolas", 15, ButtonText, false);
 			}
+			else if (selectedPlanet == 1) {
+				DrawString(680, 60, "Ashvel", "Consolas", 20, ButtonText, false);
+				DrawString(680, 135, "DETAILS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 175, "Type: Rocky", "Consolas", 15, ButtonText, false);
+				DrawString(680, 200, "Distance from the sun: 108.000.000Km", "Consolas", 15, ButtonText, false);
+				DrawString(680, 225, "Year: 225 days", "Consolas", 15, ButtonText, false);
+				DrawString(680, 250, "Day: 243 days", "Consolas", 15, ButtonText, false);
+				DrawString(680, 275, "Gravity: 0.91 g", "Consolas", 15, ButtonText, false);
+				DrawString(680, 300, "Temperature: 460 C", "Consolas", 15, ButtonText, false);
+				DrawString(680, 325, "Atmosphere: thick carbon dioxide", "Consolas", 15, ButtonText, false);
+				DrawString(680, 350, "Moons: 0", "Consolas", 15, ButtonText, false);
+				DrawString(680, 375, "Main resource: Sulphur", "Consolas", 15, ButtonText, false);
+				DrawString(680, 400, "Mining rating: 3 of 5", "Consolas", 15, ButtonText, false);
+
+				DrawLine(680, 430, 1050, 430, 2, ButtonText);
+
+				DrawString(680, 445, "MISSIONS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 485, "Status: Unexplored", "Consolas", 15, ButtonText, false);
+				DrawString(680, 510, "Probes sent: 0", "Consolas", 15, ButtonText, false);
+				DrawString(680, 535, "Travel time: 145 days", "Consolas", 15, ButtonText, false);
+				DrawString(680, 560, "Mining sites: 0", "Consolas", 15, ButtonText, false);
+			}
+			else if (selectedPlanet == 2) {
+				DrawString(680, 60, "Terra Nova", "Consolas", 20, ButtonText, false);
+				DrawString(680, 135, "DETAILS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 175, "Type: Rocky", "Consolas", 15, ButtonText, false);
+				DrawString(680, 200, "Distance from the sun: 150.000.000Km", "Consolas", 15, ButtonText, false);
+				DrawString(680, 225, "Year: 365 days", "Consolas", 15, ButtonText, false);
+				DrawString(680, 250, "Day: 24 hours", "Consolas", 15, ButtonText, false);
+				DrawString(680, 275, "Gravity: 1.00 g", "Consolas", 15, ButtonText, false);
+				DrawString(680, 300, "Temperature: -88 to 58 C", "Consolas", 15, ButtonText, false);
+				DrawString(680, 325, "Atmosphere: nitrogen and oxygen", "Consolas", 15, ButtonText, false);
+				DrawString(680, 350, "Moons: 1", "Consolas", 15, ButtonText, false);
+				DrawString(680, 375, "Main resource: water, food, metals", "Consolas", 15, ButtonText, false);
+				DrawString(680, 400, "Mining rating: 5 of 5", "Consolas", 15, ButtonText, false);
+
+				DrawLine(680, 430, 1050, 430, 2, ButtonText);
+
+				DrawString(680, 445, "MISSIONS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 485, "Status: explored", "Consolas", 15, ButtonText, false);
+				DrawString(680, 510, "Probes sent: 0", "Consolas", 15, ButtonText, false);
+				DrawString(680, 535, "Travel time: 0 days", "Consolas", 15, ButtonText, false);
+				DrawString(680, 560, "Mining sites: 0", "Consolas", 15, ButtonText, false);
+			}
+			else if (selectedPlanet == 3) {
+				DrawString(680, 60, "Rhaxis", "Consolas", 20, ButtonText, false);
+				DrawString(680, 135, "DETAILS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 175, "Type: Rocky", "Consolas", 15, ButtonText, false);
+				DrawString(680, 200, "Distance from the sun: 228.000.000Km", "Consolas", 15, ButtonText, false);
+				DrawString(680, 225, "Year: 687 days", "Consolas", 15, ButtonText, false);
+				DrawString(680, 250, "Day: 25 hours", "Consolas", 15, ButtonText, false);
+				DrawString(680, 275, "Gravity: 0.38 g", "Consolas", 15, ButtonText, false);
+				DrawString(680, 300, "Temperature: -125 to 20 C", "Consolas", 15, ButtonText, false);
+				DrawString(680, 325, "Atmosphere: thin carbon dioxide", "Consolas", 15, ButtonText, false);
+				DrawString(680, 350, "Moons: 2", "Consolas", 15, ButtonText, false);
+				DrawString(680, 375, "Main resource: iron ore, titanium", "Consolas", 15, ButtonText, false);
+				DrawString(680, 400, "Mining rating: 4 of 5", "Consolas", 15, ButtonText, false);
+
+				DrawLine(680, 430, 1050, 430, 2, ButtonText);
+
+				DrawString(680, 445, "MISSIONS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 485, "Status: explored", "Consolas", 15, ButtonText, false);
+				DrawString(680, 510, "Probes sent: 0", "Consolas", 15, ButtonText, false);
+				DrawString(680, 535, "Travel time: 258 days", "Consolas", 15, ButtonText, false);
+				DrawString(680, 560, "Mining sites: 0", "Consolas", 15, ButtonText, false);
+			}
+			else if (selectedPlanet == 4) {
+				DrawString(680, 60, "Gorvan", "Consolas", 20, ButtonText, false);
+				DrawString(680, 135, "DETAILS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 175, "Type: gas giant", "Consolas", 15, ButtonText, false);
+				DrawString(680, 200, "Distance from the sun: 778.000.000Km", "Consolas", 15, ButtonText, false);
+				DrawString(680, 225, "Year: 11.9 years", "Consolas", 15, ButtonText, false);
+				DrawString(680, 250, "Day: 10 hours", "Consolas", 15, ButtonText, false);
+				DrawString(680, 275, "Gravity: 2.50 g", "Consolas", 15, ButtonText, false);
+				DrawString(680, 300, "Temperature: -150 C", "Consolas", 15, ButtonText, false);
+				DrawString(680, 325, "Atmosphere: dense hydrogen and helium", "Consolas", 15, ButtonText, false);
+				DrawString(680, 350, "Moons: 79", "Consolas", 15, ButtonText, false);
+				DrawString(680, 375, "Main resource: helium, idrogen", "Consolas", 15, ButtonText, false);
+				DrawString(680, 400, "Mining rating: 2 of 5", "Consolas", 15, ButtonText, false);
+
+				DrawLine(680, 430, 1050, 430, 2, ButtonText);
+
+				DrawString(680, 445, "MISSIONS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 485, "Status: explored", "Consolas", 15, ButtonText, false);
+				DrawString(680, 510, "Probes sent: 0", "Consolas", 15, ButtonText, false);
+				DrawString(680, 535, "Travel time: 1000 days", "Consolas", 15, ButtonText, false);
+				DrawString(680, 560, "Mining sites: 0", "Consolas", 15, ButtonText, false);
+			}
+			else if (selectedPlanet == 5) {
+				DrawString(680, 60, "Sythera", "Consolas", 20, ButtonText, false);
+				DrawString(680, 135, "DETAILS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 175, "Type: gas giant", "Consolas", 15, ButtonText, false);
+				DrawString(680, 200, "Distance from the sun: 1.430.000.000Km", "Consolas", 15, ButtonText, false);
+				DrawString(680, 225, "Year: 29.5 years", "Consolas", 15, ButtonText, false);
+				DrawString(680, 250, "Day: 11 hours", "Consolas", 15, ButtonText, false);
+				DrawString(680, 275, "Gravity: 1.10 g", "Consolas", 15, ButtonText, false);
+				DrawString(680, 300, "Temperature: -178 C", "Consolas", 15, ButtonText, false);
+				DrawString(680, 325, "Atmosphere: hydrogen and helium", "Consolas", 15, ButtonText, false);
+				DrawString(680, 350, "Moons: 83", "Consolas", 15, ButtonText, false);
+				DrawString(680, 375, "Main resource: ice, rare metals", "Consolas", 15, ButtonText, false);
+				DrawString(680, 400, "Mining rating: 3 of 5", "Consolas", 15, ButtonText, false);
+
+				DrawLine(680, 430, 1050, 430, 2, ButtonText);
+
+				DrawString(680, 445, "MISSIONS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 485, "Status: explored", "Consolas", 15, ButtonText, false);
+				DrawString(680, 510, "Probes sent: 0", "Consolas", 15, ButtonText, false);
+				DrawString(680, 535, "Travel time: 6 years", "Consolas", 15, ButtonText, false);
+				DrawString(680, 560, "Mining sites: 0", "Consolas", 15, ButtonText, false);
+			}
+			else if (selectedPlanet == 6) {
+				DrawString(680, 60, "Ilun", "Consolas", 20, ButtonText, false);
+				DrawString(680, 135, "DETAILS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 175, "Type: ice giant", "Consolas", 15, ButtonText, false);
+				DrawString(680, 200, "Distance from the sun: 4.500.000.000Km", "Consolas", 15, ButtonText, false);
+				DrawString(680, 225, "Year: 165 years", "Consolas", 15, ButtonText, false);
+				DrawString(680, 250, "Day: 16 hours", "Consolas", 15, ButtonText, false);
+				DrawString(680, 275, "Gravity: 1.10 g", "Consolas", 15, ButtonText, false);
+				DrawString(680, 300, "Temperature: -214 C", "Consolas", 15, ButtonText, false);
+				DrawString(680, 325, "Atmosphere: hydrogen, helium, methane", "Consolas", 15, ButtonText, false);
+				DrawString(680, 350, "Moons: 14", "Consolas", 15, ButtonText, false);
+				DrawString(680, 375, "Main resource: methane, ice", "Consolas", 15, ButtonText, false);
+				DrawString(680, 400, "Mining rating: 1 of 5", "Consolas", 15, ButtonText, false);
+
+				DrawLine(680, 430, 1050, 430, 2, ButtonText);
+
+				DrawString(680, 445, "MISSIONS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 485, "Status: explored", "Consolas", 15, ButtonText, false);
+				DrawString(680, 510, "Probes sent: 0", "Consolas", 15, ButtonText, false);
+				DrawString(680, 535, "Travel time: 16 years", "Consolas", 15, ButtonText, false);
+				DrawString(680, 560, "Mining sites: 0", "Consolas", 15, ButtonText, false);
+			}
+			else if (selectedPlanet == 7) {
+				DrawString(680, 60, "Dremar", "Consolas", 20, ButtonText, false);
+				DrawString(680, 135, "DETAILS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 175, "Type: ice giant", "Consolas", 15, ButtonText, false);
+				DrawString(680, 200, "Distance from the sun: 4.500.000.000Km", "Consolas", 15, ButtonText, false);
+				DrawString(680, 225, "Year: 165 years", "Consolas", 15, ButtonText, false);
+				DrawString(680, 250, "Day: 16 hours", "Consolas", 15, ButtonText, false);
+				DrawString(680, 275, "Gravity: 1.10 g", "Consolas", 15, ButtonText, false);
+				DrawString(680, 300, "Temperature: -214 C", "Consolas", 15, ButtonText, false);
+				DrawString(680, 325, "Atmosphere: hydrogen, helium, methane", "Consolas", 15, ButtonText, false);
+				DrawString(680, 350, "Moons: 14", "Consolas", 15, ButtonText, false);
+				DrawString(680, 375, "Main resource: methane, ice", "Consolas", 15, ButtonText, false);
+				DrawString(680, 400, "Mining rating: 1 of 5", "Consolas", 15, ButtonText, false);
+
+				DrawLine(680, 430, 1050, 430, 2, ButtonText);
+
+				DrawString(680, 445, "MISSIONS:", "Consolas", 20, ButtonText, false);
+				DrawString(680, 485, "Status: explored", "Consolas", 15, ButtonText, false);
+				DrawString(680, 510, "Probes sent: 0", "Consolas", 15, ButtonText, false);
+				DrawString(680, 535, "Travel time: 30 years", "Consolas", 15, ButtonText, false);
+				DrawString(680, 560, "Mining sites: 0", "Consolas", 15, ButtonText, false);
+			}
 
 		}
 		else if (screen == 2) {
