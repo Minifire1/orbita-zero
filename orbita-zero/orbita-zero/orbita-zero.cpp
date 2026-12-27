@@ -210,9 +210,15 @@ void run() {
 						planetHit = true;
 					}
 				}
+
 				if (planetHit == false && mouseX >= 30 && mouseX < 30 + 620 && mouseY >= 50 && mouseY < 50 + 700) {
 					selectedPlanet = -1;
 				}
+
+				if (mouseX >= 680 && mouseX < 680 + 370 && mouseY >= 600 && mouseY < 600 + 50) {
+					screen = 5;
+				}
+
 				//checks if the player clicked the return button
 				if (mouseX >= 850 && mouseX <= 850 + 200 && mouseY >= 700 && mouseY <= 700 + 60) {
 					PlaySound(L"menu_music.wav", NULL, SND_FILENAME | SND_ASYNC | SND_LOOP);
@@ -266,6 +272,10 @@ void run() {
 
 			//shows the details of the clicked planet
 			planetDetails();
+			if (selectedPlanet == 2) {
+				DrawRectangle(680, 600, 370, 50, ButtonFill, ButtonOutline);
+				DrawString(865, 613, "Build a rocket", "Consolas", 20, ButtonText, true);
+			}
 
 		}
 		else if (screen == 2) {
@@ -277,6 +287,9 @@ void run() {
 		else if (screen == 4) {
 			credits();
 			DrawString(100, 725, "Return", "Consolas", 15, ButtonText, true);
+		}
+		else if (screen == 5) {
+			Clear(Background);
 		}
 
 		//oss
