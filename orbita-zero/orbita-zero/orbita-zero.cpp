@@ -19,6 +19,7 @@ void DrawButtons(int mouseX, int mouseY);
 void credits();
 void DrawOss(int centerX, int centerY);
 void planetDetails();
+void drawVab();
 
 //colors creation
 static const Color Background = MakeColor(2, 4, 14);
@@ -71,6 +72,28 @@ static const Color Neptune = MakeColor(60, 100, 220);
 //control panel
 static const Color controlPanelBackground = MakeColor(6, 22, 12);
 static const Color controlPanelGridLines = MakeColor(16, 52, 28);
+//VAB
+static const Color backWall = MakeColor(70, 76, 86);
+static const Color steelBeams = MakeColor(110, 118, 128);
+static const Color vabFloor = MakeColor(140, 144, 150);
+static const Color centerRocketBay = MakeColor(30, 34, 40);
+static const Color vabLights = MakeColor(255, 240, 200);
+static const Color wallShade = MakeColor(60, 66, 76);
+static const Color ceilingStrip = MakeColor(40, 44, 52);
+static const Color seamLines = MakeColor(58, 63, 73);
+static const Color beamHighlight = MakeColor(150, 158, 170);
+static const Color beamShadow = MakeColor(60, 66, 76);
+static const Color floorLines = MakeColor(110, 114, 120);
+static const Color vabPad = MakeColor(170, 174, 180);
+static const Color warningYellow = MakeColor(230, 190, 40);
+static const Color warningBlack = MakeColor(30, 30, 30);
+static const Color rivets = MakeColor(170, 178, 190);
+static const Color windows = MakeColor(255, 220, 140);
+static const Color craneSteel = MakeColor(90, 96, 106);
+static const Color craneHighlight = MakeColor(150, 158, 170);
+static const Color hook = MakeColor(60, 60, 60);
+static const Color box = MakeColor(100, 104, 110);
+static const Color boxTop = MakeColor(150, 154, 160);
 
 //stars arrays
 const int starsNumber = 300;
@@ -290,6 +313,7 @@ void run() {
 		}
 		else if (screen == 5) {
 			Clear(Background);
+			drawVab();
 		}
 
 		//oss
@@ -601,4 +625,127 @@ void planetDetails()
 		DrawString(680, 535, "Travel time: 30 years", "Consolas", 15, ButtonText, false);
 		DrawString(680, 560, "Mining sites: 0", "Consolas", 15, ButtonText, false);
 	}
+}
+
+void drawVab()
+{
+	//draws the back wall
+	DrawRectangle(20, 50, 1060, 430, backWall);
+	//draws the lower wall shade
+	DrawRectangle(20, 330, 1060, 150, wallShade);
+	//draws the ceiling strip
+	DrawRectangle(20, 50, 1060, 20, ceilingStrip);
+	//draws the wall seams
+	DrawLine(20, 110, 1080, 110, 1, seamLines);
+	DrawLine(20, 170, 1080, 170, 1, seamLines);
+	DrawLine(20, 230, 1080, 230, 1, seamLines);
+	DrawLine(20, 290, 1080, 290, 1, seamLines);
+	DrawLine(20, 350, 1080, 350, 1, seamLines);
+	DrawLine(20, 410, 1080, 410, 1, seamLines);
+	//draws the floor
+	DrawRectangle(20, 480, 1060, 300, vabFloor);
+	//draws the floor lines
+	DrawLine(20, 550, 1080, 550, 1, floorLines);
+	DrawLine(20, 525, 1080, 525, 1, floorLines);
+	DrawLine(20, 555, 1080, 555, 1, floorLines);
+	DrawLine(20, 590, 1080, 590, 1, floorLines);
+	DrawLine(20, 635, 1080, 635, 1, floorLines);
+	DrawLine(20, 690, 1080, 690, 1, floorLines);
+	DrawLine(20, 760, 1080, 760, 1, floorLines);
+	//draws the windows
+	DrawRectangle(80, 95, 12, 8, windows);
+	DrawRectangle(180, 95, 12, 8, windows);
+	DrawRectangle(280, 95, 12, 8, windows);
+	DrawRectangle(800, 95, 12, 8, windows);
+	DrawRectangle(900, 95, 12, 8, windows);
+
+	DrawRectangle(80, 255, 12, 8, windows);
+	DrawRectangle(180, 255, 12, 8, windows);
+	DrawRectangle(280, 255, 12, 8, windows);
+	DrawRectangle(800, 255, 12, 8, windows);
+	DrawRectangle(900, 255, 12, 8, windows);
+	//draws the steel beams
+	DrawRectangle(40, 50, 6, 430, steelBeams);
+	DrawRectangle(140, 50, 6, 430, steelBeams);
+	DrawRectangle(240, 50, 6, 430, steelBeams);
+	DrawRectangle(340, 50, 6, 430, steelBeams);
+	DrawRectangle(760, 50, 6, 430, steelBeams);
+	DrawRectangle(860, 50, 6, 430, steelBeams);
+	DrawRectangle(960, 50, 6, 430, steelBeams);
+	DrawRectangle(1040, 50, 6, 430, steelBeams);
+	//draws the centre rocket bay
+	DrawRectangle(400, 150, 300, 330, centerRocketBay);
+	//draws the rocket bay rails
+	DrawRectangle(392, 150, 6, 330, steelBeams);
+	DrawRectangle(702, 150, 6, 330, steelBeams);
+	//draws the service towers
+	DrawRectangle(60, 120, 70, 360, steelBeams);
+	DrawRectangle(970, 120, 70, 360, steelBeams);
+	//draws the towers ledges
+	DrawRectangle(60, 160, 150, 8, steelBeams);
+	DrawRectangle(60, 240, 150, 8, steelBeams);
+	DrawRectangle(60, 320, 150, 8, steelBeams);
+	DrawRectangle(60, 400, 150, 8, steelBeams);
+
+	DrawRectangle(890, 160, 150, 8, steelBeams);
+	DrawRectangle(890, 240, 150, 8, steelBeams);
+	DrawRectangle(890, 320, 150, 8, steelBeams);
+	DrawRectangle(890, 400, 150, 8, steelBeams);
+	//draws the tower edge shadings
+	DrawRectangle(60, 120, 3, 360, beamHighlight);
+	DrawRectangle(127, 120, 3, 360, beamShadow);
+
+	DrawRectangle(970, 120, 3, 360, beamHighlight);
+	DrawRectangle(1037, 120, 3, 360, beamShadow);
+	//draws the rivets
+	DrawPixel(65, 140, rivets);
+	DrawPixel(65, 220, rivets);
+	DrawPixel(65, 300, rivets);
+	DrawPixel(65, 380, rivets);
+	DrawPixel(65, 440, rivets);
+
+	DrawPixel(125, 140, rivets);
+	DrawPixel(125, 220, rivets);
+	DrawPixel(125, 300, rivets);
+	DrawPixel(125, 380, rivets);
+	DrawPixel(125, 440, rivets);
+	//draws the warning stripes
+	DrawRectangle(60, 460, 10, 20, warningYellow);
+	DrawRectangle(70, 460, 10, 20, warningBlack);
+	DrawRectangle(80, 460, 10, 20, warningYellow);
+	DrawRectangle(90, 460, 10, 20, warningBlack);
+	DrawRectangle(100, 460, 10, 20, warningYellow);
+	DrawRectangle(110, 460, 10, 20, warningBlack);
+	DrawRectangle(120, 460, 10, 20, warningYellow);
+
+	DrawRectangle(970, 460, 10, 20, warningYellow);
+	DrawRectangle(980, 460, 10, 20, warningBlack);
+	DrawRectangle(990, 460, 10, 20, warningYellow);
+	DrawRectangle(1000, 460, 10, 20, warningBlack);
+	DrawRectangle(1010, 460, 10, 20, warningYellow);
+	DrawRectangle(1020, 460, 10, 20, warningBlack);
+	DrawRectangle(1030, 460, 10, 20, warningYellow);
+	//draws the crane bar
+	DrawRectangle(380, 128, 340, 8, craneSteel);
+	DrawRectangle(380, 128, 340, 2, craneHighlight);
+	//draws the crane hook
+	DrawLine(550, 136, 550, 190, 2, hook);
+	DrawCircle(550, 190, 4, warningYellow);
+	//draws the lights
+	DrawCircle(200, 60, 4, vabLights);
+	DrawCircle(350, 60, 4, vabLights);
+	DrawCircle(500, 60, 4, vabLights);
+	DrawCircle(600, 60, 4, vabLights);
+	DrawCircle(750, 60, 4, vabLights);
+	DrawCircle(900, 60, 4, vabLights);
+	//draws the boxes
+	DrawRectangle(150, 500, 50, 40, box);
+	DrawRectangle(900, 520, 50, 40, box);
+	DrawLine(150, 500, 200, 500, 4, boxTop);
+	DrawLine(900, 520, 950, 520, 4, boxTop);
+	//draws the launch pad
+	DrawRectangle(430, 460, 240, 20, vabPad);
+	//draws the frame and title
+	DrawRectangle(10, 10, 1080, 780, Transparent, ButtonOutline);
+	DrawString(30, 18, "VEHICLE ASSEMBLY BUILDING", "Consolas", 16, ButtonText, false);
 }
