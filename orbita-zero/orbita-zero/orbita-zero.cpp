@@ -314,6 +314,17 @@ void run() {
 		else if (screen == 5) {
 			Clear(Background);
 			drawVab();
+			if (LeftMousePressed()) {
+				if (mouseX >= 850 && mouseX < 850 + 200 && mouseY >= 700 && mouseY < 700 + 60) {
+					screen = 1;
+				}
+				else if (mouseX >= 630 && mouseX < 630 + 200 && mouseY >= 700 && mouseY < 700 + 60) {
+					screen = 6;
+				}
+			}
+		}
+		else if (screen == 6) {
+
 		}
 
 		//oss
@@ -745,6 +756,15 @@ void drawVab()
 	DrawLine(900, 520, 950, 520, 4, boxTop);
 	//draws the launch pad
 	DrawRectangle(430, 460, 240, 20, vabPad);
+	//draws the 2 buttons
+	DrawRectangle(850, 700, 200, 60, ButtonFill, ButtonOutline);
+	DrawRectangle(630, 700, 200, 60, ButtonFill, ButtonOutline);
+	DrawString(890, 715, "Return", "Consolas", 24, ButtonText, false);
+	DrawString(670, 715, "Launch", "Consolas", 24, ButtonText, false);
+	//draws the parts catalogue
+	DrawRectangle(30, 60, 250, 680, ButtonFill, ButtonOutline);
+	//draws the rocket statistics
+	DrawRectangle(820, 60, 250, 580, ButtonFill, ButtonOutline);
 	//draws the frame and title
 	DrawRectangle(10, 10, 1080, 780, Transparent, ButtonOutline);
 	DrawString(30, 18, "VEHICLE ASSEMBLY BUILDING", "Consolas", 16, ButtonText, false);
