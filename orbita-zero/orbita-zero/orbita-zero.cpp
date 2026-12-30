@@ -94,6 +94,13 @@ static const Color craneHighlight = MakeColor(150, 158, 170);
 static const Color hook = MakeColor(60, 60, 60);
 static const Color box = MakeColor(100, 104, 110);
 static const Color boxTop = MakeColor(150, 154, 160);
+//parts catalogue
+static const Color capsuleIcon = MakeColor(215, 220, 228);
+static const Color tankIcon = MakeColor(200, 205, 212);
+static const Color tankBand = MakeColor(150, 155, 165);
+static const Color engineIcon = MakeColor(95, 100, 110);
+static const Color engineFlame = MakeColor(255, 140, 60);
+static const Color boosterIcon = MakeColor(200, 205, 212);
 
 //stars arrays
 const int starsNumber = 300;
@@ -111,6 +118,7 @@ Image moon;
 
 //screen variables
 int screen = 0;
+int openCategory = -1;
 float ossAngle = 3.8;
 int ossCenter[2];
 
@@ -321,6 +329,45 @@ void run() {
 				else if (mouseX >= 630 && mouseX < 630 + 200 && mouseY >= 700 && mouseY < 700 + 60) {
 					screen = 6;
 				}
+			}
+
+			if (LeftMousePressed() && openCategory == -1) {
+				if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 100 && mouseY < 100 + 32) {
+					openCategory = 0;
+				}
+				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 140 && mouseY < 140 + 32) {
+
+				}
+				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 180 && mouseY < 180 + 32) {
+
+				}
+				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 220 && mouseY < 220 + 32) {
+
+				}
+				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 260 && mouseY < 260 + 32) {
+
+				}
+				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 300 && mouseY < 300 + 32) {
+
+				}
+				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 340 && mouseY < 340 + 32) {
+
+				}
+				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 380 && mouseY < 380 + 32) {
+
+				}
+				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 420 && mouseY < 420 + 32) {
+
+				}
+				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 460 && mouseY < 460 + 32) {
+
+				}
+				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 500 && mouseY < 500 + 32) {
+
+				}
+			}
+			if (LeftMousePressed() && openCategory == 0 && mouseX >= 50 && mouseX < 50 + 210 && mouseY >= 680 && mouseY < 680 + 40) {
+				openCategory = -1;
 			}
 		}
 		else if (screen == 6) {
@@ -761,10 +808,65 @@ void drawVab()
 	DrawRectangle(630, 700, 200, 60, ButtonFill, ButtonOutline);
 	DrawString(890, 715, "Return", "Consolas", 24, ButtonText, false);
 	DrawString(670, 715, "Launch", "Consolas", 24, ButtonText, false);
-	//draws the parts catalogue
-	DrawRectangle(30, 60, 250, 680, ButtonFill, ButtonOutline);
+
+	DrawRectangle(30, 60, 250, 680, controlPanelBackground, ButtonOutline);
+	if (openCategory == -1) {
+		//draws the parts catalogue
+		DrawString(45, 70, "PARTS", "Consolas", 16, ButtonText, false);
+		DrawRectangle(40, 100, 230, 32, Transparent, controlPanelGridLines);
+		DrawString(50, 108, "Probes", "Consolas", 15, ButtonText, false);
+		DrawRectangle(40, 140, 230, 32, Transparent, controlPanelGridLines);
+		DrawString(50, 148, "Electronics", "Consolas", 15, ButtonText, false);
+		DrawRectangle(40, 180, 230, 32, Transparent, controlPanelGridLines);
+		DrawString(50, 188, "Fuel Tanks", "Consolas", 15, ButtonText, false);
+		DrawRectangle(40, 220, 230, 32, Transparent, controlPanelGridLines);
+		DrawString(50, 228, "Engines", "Consolas", 15, ButtonText, false);
+		DrawRectangle(40, 260, 230, 32, Transparent, controlPanelGridLines);
+		DrawString(50, 268, "Boosters", "Consolas", 15, ButtonText, false);
+		DrawRectangle(40, 300, 230, 32, Transparent, controlPanelGridLines);
+		DrawString(50, 308, "Communications", "Consolas", 15, ButtonText, false);
+		DrawRectangle(40, 340, 230, 32, Transparent, controlPanelGridLines);
+		DrawString(50, 348, "Science", "Consolas", 15, ButtonText, false);
+		DrawRectangle(40, 380, 230, 32, Transparent, controlPanelGridLines);
+		DrawString(50, 388, "Heat Shields", "Consolas", 15, ButtonText, false);
+		DrawRectangle(40, 420, 230, 32, Transparent, controlPanelGridLines);
+		DrawString(50, 428, "Parachutes", "Consolas", 15, ButtonText, false);
+		DrawRectangle(40, 460, 230, 32, Transparent, controlPanelGridLines);
+		DrawString(50, 468, "Aerodynamics", "Consolas", 15, ButtonText, false);
+		DrawRectangle(40, 500, 230, 32, Transparent, controlPanelGridLines);
+		DrawString(50, 508, "Mining", "Consolas", 15, ButtonText, false);
+	}
+	else if (openCategory == 0) {
+		DrawString(45, 70, "Probes", "Consolas", 16, ButtonText, false);
+		DrawRectangle(40, 110, 230, 60, Transparent, controlPanelGridLines);
+		DrawRectangle(238, 128, 24, 24, Transparent, controlPanelGridLines);
+		DrawString(55, 116, "Beacon", "Consolas", 15, ButtonText, false);
+		DrawString(55, 134, "84Kg no SAS", "Consolas", 12, ButtonText, false);
+		DrawString(55, 150, "Price = 2.000$", "Consolas", 12, ButtonText, false);
+		DrawString(250, 131, "?", "Consolas", 15, ButtonText, true);
+		DrawRectangle(40, 178, 230, 60, Transparent, controlPanelGridLines);
+		DrawRectangle(238, 196, 24, 24, Transparent, controlPanelGridLines);
+		DrawString(55, 184, "Scout", "Consolas", 15, ButtonText, false);
+		DrawString(55, 202, "100Kg hold SAS", "Consolas", 12, ButtonText, false);
+		DrawString(55, 218, "Price = 8.000$", "Consolas", 12, ButtonText, false);
+		DrawString(250, 199, "?", "Consolas", 15, ButtonText, true);
+		DrawRectangle(40, 246, 230, 60, Transparent, controlPanelGridLines);
+		DrawRectangle(238, 264, 24, 24, Transparent, controlPanelGridLines);
+		DrawString(55, 252, "Surveyor", "Consolas", 15, ButtonText, false);
+		DrawString(55, 270, "203Kg 3 SAS modes", "Consolas", 12, ButtonText, false);
+		DrawString(55, 286, "Price = 30.000$", "Consolas", 12, ButtonText, false);
+		DrawString(250, 267, "?", "Consolas", 15, ButtonText, true);
+		DrawRectangle(40, 314, 230, 60, Transparent, controlPanelGridLines);
+		DrawRectangle(238, 332, 24, 24, Transparent, controlPanelGridLines);
+		DrawString(55, 320, "Voyager", "Consolas", 15, ButtonText, false);
+		DrawString(55, 338, "722Kg all SAS modes", "Consolas", 12, ButtonText, false);
+		DrawString(55, 354, "Price = 120.000$", "Consolas", 12, ButtonText, false);
+		DrawString(250, 335, "?", "Consolas", 15, ButtonText, true);
+		DrawRectangle(50, 680, 210, 40, Transparent, controlPanelGridLines);
+		DrawString(130, 691, "Return", "Consolas", 15, ButtonText, true);
+	}
 	//draws the rocket statistics
-	DrawRectangle(820, 60, 250, 580, ButtonFill, ButtonOutline);
+	DrawRectangle(820, 60, 250, 580, controlPanelBackground, ButtonOutline);
 	//draws the frame and title
 	DrawRectangle(10, 10, 1080, 780, Transparent, ButtonOutline);
 	DrawString(30, 18, "VEHICLE ASSEMBLY BUILDING", "Consolas", 16, ButtonText, false);
