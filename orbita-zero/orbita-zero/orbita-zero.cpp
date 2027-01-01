@@ -131,16 +131,19 @@ float planetAngle[planetNumber] = { 0.0, 1.2, 2.5, 4.0, 0.7, 3.1, 5.0, 1.9 };
 float planetSpeed[planetNumber] = { 0.045, 0.032, 0.024, 0.018, 0.012, 0.009, 0.006, 0.004 };
 Color planetColor[planetNumber] = { Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune };
 
+//parts catalogue data
 const char* planetName[planetNumber] = {"Kerrin", "Ashvel", "Terra Nova", "Rhaxis", "Gorvan", "Sythera", "Ilun", "Dremar"};
 int partCategory[21] = { 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7, 8, 9, 9, 10, 10, 0, 0, 0, 0 };
 const char* partName[21] = { "Battery", "Reaction Wheel", "Small fuel tank", "Small RCS tank", "Small liquid engine", "Small RCS thruster", "Solid booster", "Small antenna", "High-gain dish", "Camera", "Data logger", "Ablative heat shield", "Small parachute", "Nose cone", "Fins", "Drill", "Ore container", "Beacon", "Scout", "Surveyor", "Voyager" };
 const char* partLine1[17] = { "15kg", "40kg", "90kg empty", "20kg empty", "80kg, 60000 N", "15kg, 110 N", "900kg, 400000 N", "5kg", "30kg", "5kg", "10kg", "150kg", "20kg", "40kg", "15kg", "60kg", "30kg" };
 const char* partLine2[17] = { "Powers the probe", "Turns the rocket", "Up to 1000kg fuel", "Up to 100kg fuel", "Isp 310 s", "Isp 220 s", "Up to 6000kg fuel, Isp 250 s", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED" };
 
+//parts of the rocket being built
 int rocketPart[10];
 int rocketCount = 0;
 bool mouseWasDown = false;
 
+//planet selection and positions
 int selectedPlanet = -1;
 int planetPosX[planetNumber];
 int planetPosY[planetNumber];
@@ -186,6 +189,7 @@ void run() {
 			DrawLine(0, y, IMM2D_WIDTH, y, 1, scanLines);
 		}
 
+		//moves the comets
 		for (int i = 0; i < cometsNumber; i++)
 		{
 			//moves the comets on x
@@ -255,6 +259,7 @@ void run() {
 					selectedPlanet = -1;
 				}
 
+				//checks if the player clicked "Build a rocket"
 				if (mouseX >= 680 && mouseX < 680 + 370 && mouseY >= 600 && mouseY < 600 + 50) {
 					screen = 5;
 				}
@@ -268,7 +273,7 @@ void run() {
 			}
 		}
 
-		//checks what to draw based on the screen it's on
+		//main menu screen
 		if (screen == 0) {
 			DrawStars();
 			DrawMoon();
@@ -276,6 +281,7 @@ void run() {
 			DrawOss(ossCenter[0], ossCenter[1]);
 			DrawButtons(mouseX, mouseY);
 		}
+		//solar system map screen
 		else if (screen == 1) {
 			Clear(controlPanelBackground);
 
@@ -318,19 +324,24 @@ void run() {
 			}
 
 		}
+		//settings screen
 		else if (screen == 2) {
 			
 		}
+		//catalog screen
 		else if (screen == 3) {
 			
 		}
+		//credits screen
 		else if (screen == 4) {
 			credits();
 			DrawString(100, 725, "Return", "Consolas", 15, ButtonText, true);
 		}
+		//VAB screen
 		else if (screen == 5) {
 			Clear(Background);
 			drawVab();
+			//checks the Return and Launch buttons
 			if (LeftMousePressed()) {
 				if (mouseX >= 850 && mouseX < 850 + 200 && mouseY >= 700 && mouseY < 700 + 60) {
 					screen = 1;
@@ -340,6 +351,7 @@ void run() {
 					screen = 6;
 				}
 			}
+			//adds the clicked part to the rocket
 			if (LeftMousePressed() && !mouseWasDown && openCategory >= 0) {
 				int row = 0;
 				for (int i = 0; i < 21; i++) {
@@ -352,7 +364,15 @@ void run() {
 					}
 				}
 			}
+
+			//removes the top part of the rocket
+			if (LeftMousePressed() && !mouseWasDown && rocketCount > 0 && mouseX >= 430 && mouseX < 610 && mouseY >= 700 && mouseY < 760) {
+				rocketCount--;
+			}
+
+			//remembers the mouse for the next frame
 			mouseWasDown = LeftMousePressed();
+
 			//checks which category the player opened
 			if (LeftMousePressed() && openCategory == -1) {
 				if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 100 && mouseY < 100 + 32) {
@@ -419,6 +439,7 @@ void run() {
 				}
 			}
 		}
+		//flight screen
 		else if (screen == 6) {
 
 		}
@@ -433,6 +454,7 @@ void run() {
 	}
 }
 
+//draws the stars
 void DrawStars()
 {
 	//cicle for drawings the stars
@@ -448,6 +470,7 @@ void DrawStars()
 	}
 }
 
+//draws the moon in the menu
 void DrawMoon()
 {
 	DrawImage(665, 215, moon);
@@ -456,6 +479,7 @@ void DrawMoon()
 	DrawCircle(780, 330, 135, Transparent, LineDim);
 }
 
+//draws Terra Nova in the menu
 void DrawPlanet()
 {
 	DrawImage(-50, 600, terraNova);
@@ -464,6 +488,7 @@ void DrawPlanet()
 	DrawCircle(550, 1200, 640, Transparent, LineDim);
 }
 
+//draws the menu buttons
 void DrawButtons(int mouseX, int mouseY)
 {
 	//button 1
@@ -490,6 +515,7 @@ void DrawButtons(int mouseX, int mouseY)
 	DrawString(1050, 10, "Credits", "Consolas", 14, ButtonText, true);
 }
 
+//draws the credits screen
 void credits()
 {
 	Clear(Background);
@@ -498,6 +524,7 @@ void credits()
 	DrawString(300, 280, "Tech Lead - Claude Code", "Consolas", 15, ButtonText, false);
 }
 
+//draws the space station
 void DrawOss(int centerX, int centerY)
 {
 	//oss left solar panels
@@ -554,6 +581,7 @@ void DrawOss(int centerX, int centerY)
 	DrawPixel(centerX + 20, centerY + 1, WindowLight);
 }
 
+//writes the info of the selected planet
 void planetDetails()
 {
 	if (selectedPlanet == 0) {
@@ -857,12 +885,16 @@ void drawVab()
 	DrawRectangle(630, 700, 200, 60, ButtonFill, ButtonOutline);
 	DrawString(890, 715, "Return", "Consolas", 24, ButtonText, false);
 	DrawString(670, 715, "Launch", "Consolas", 24, ButtonText, false);
+	DrawRectangle(430, 700, 180, 60, ButtonFill, ButtonOutline);
+	DrawString(475, 715, "Remove", "Consolas", 24, ButtonText, false);
 
+	//draws the rocket being built
 	for (int i = 0; i < rocketCount; i++) {
 		DrawRectangle(475, 430 - i * 30, 150, 28, Transparent, controlPanelGridLines);
 		DrawString(550, 436 - i * 30, partName[rocketPart[i]], "Consolas", 12, ButtonText, true);
 	}
 
+	//draws the catalogue panel
 	DrawRectangle(30, 60, 250, 680, controlPanelBackground, ButtonOutline);
 	if (openCategory == -1) {
 		//draws the parts catalogue
@@ -890,6 +922,7 @@ void drawVab()
 		DrawRectangle(40, 500, 230, 32, Transparent, controlPanelGridLines);
 		DrawString(50, 508, "Mining", "Consolas", 15, ButtonText, false);
 	}
+	//draws the probes list
 	else if (openCategory == 0) {
 		DrawString(45, 70, "Probes", "Consolas", 16, ButtonText, false);
 		DrawRectangle(40, 110, 230, 60, Transparent, controlPanelGridLines);
@@ -967,6 +1000,7 @@ void drawVab()
 			}
 		}
 	}
+	//draws the parts of the open category
 	else {
 		int row = 0;
 		for (int i = 0; i < 17; i++) {
