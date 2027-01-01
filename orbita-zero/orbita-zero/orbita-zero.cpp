@@ -132,10 +132,14 @@ float planetSpeed[planetNumber] = { 0.045, 0.032, 0.024, 0.018, 0.012, 0.009, 0.
 Color planetColor[planetNumber] = { Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune };
 
 const char* planetName[planetNumber] = {"Kerrin", "Ashvel", "Terra Nova", "Rhaxis", "Gorvan", "Sythera", "Ilun", "Dremar"};
-int partCategory[17] = { 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7, 8, 9, 9, 10, 10 };
-const char* partName[17] = { "Battery", "Reaction Wheel", "Small fuel tank", "Small RCS tank", "Small liquid engine", "Small RCS thruster", "Solid booster", "Small antenna", "High-gain dish", "Camera", "Data logger", "Ablative heat shield", "Small parachute", "Nose cone", "Fins", "Drill", "Ore container" };
+int partCategory[21] = { 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7, 8, 9, 9, 10, 10, 0, 0, 0, 0 };
+const char* partName[21] = { "Battery", "Reaction Wheel", "Small fuel tank", "Small RCS tank", "Small liquid engine", "Small RCS thruster", "Solid booster", "Small antenna", "High-gain dish", "Camera", "Data logger", "Ablative heat shield", "Small parachute", "Nose cone", "Fins", "Drill", "Ore container", "Beacon", "Scout", "Surveyor", "Voyager" };
 const char* partLine1[17] = { "15kg", "40kg", "90kg empty", "20kg empty", "80kg, 60000 N", "15kg, 110 N", "900kg, 400000 N", "5kg", "30kg", "5kg", "10kg", "150kg", "20kg", "40kg", "15kg", "60kg", "30kg" };
 const char* partLine2[17] = { "Powers the probe", "Turns the rocket", "Up to 1000kg fuel", "Up to 100kg fuel", "Isp 310 s", "Isp 220 s", "Up to 6000kg fuel, Isp 250 s", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED" };
+
+int rocketPart[10];
+int rocketCount = 0;
+bool mouseWasDown = false;
 
 int selectedPlanet = -1;
 int planetPosX[planetNumber];
@@ -336,7 +340,20 @@ void run() {
 					screen = 6;
 				}
 			}
-
+			if (LeftMousePressed() && !mouseWasDown && openCategory >= 0) {
+				int row = 0;
+				for (int i = 0; i < 21; i++) {
+					if (partCategory[i] == openCategory) {
+						if ((i < 7 || i >= 17) && !(openCategory == 0 && mouseX >= 238) && rocketCount < 10 && mouseX >= 40 && mouseX < 270 && mouseY >= 110 + row * 68 && mouseY < 170 + row * 68) {
+							rocketPart[rocketCount] = i;
+							rocketCount++;
+						}
+						row++;
+					}
+				}
+			}
+			mouseWasDown = LeftMousePressed();
+			//checks which category the player opened
 			if (LeftMousePressed() && openCategory == -1) {
 				if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 100 && mouseY < 100 + 32) {
 					openCategory = 0;
@@ -840,6 +857,11 @@ void drawVab()
 	DrawRectangle(630, 700, 200, 60, ButtonFill, ButtonOutline);
 	DrawString(890, 715, "Return", "Consolas", 24, ButtonText, false);
 	DrawString(670, 715, "Launch", "Consolas", 24, ButtonText, false);
+
+	for (int i = 0; i < rocketCount; i++) {
+		DrawRectangle(475, 430 - i * 30, 150, 28, Transparent, controlPanelGridLines);
+		DrawString(550, 436 - i * 30, partName[rocketPart[i]], "Consolas", 12, ButtonText, true);
+	}
 
 	DrawRectangle(30, 60, 250, 680, controlPanelBackground, ButtonOutline);
 	if (openCategory == -1) {
