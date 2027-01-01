@@ -119,6 +119,7 @@ Image moon;
 //screen variables
 int screen = 0;
 int openCategory = -1;
+int infoProbe = -1;
 float ossAngle = 3.8;
 int ossCenter[2];
 
@@ -325,6 +326,7 @@ void run() {
 			if (LeftMousePressed()) {
 				if (mouseX >= 850 && mouseX < 850 + 200 && mouseY >= 700 && mouseY < 700 + 60) {
 					screen = 1;
+					infoProbe = -1;
 				}
 				else if (mouseX >= 630 && mouseX < 630 + 200 && mouseY >= 700 && mouseY < 700 + 60) {
 					screen = 6;
@@ -366,8 +368,34 @@ void run() {
 
 				}
 			}
+
+			//checks if the player clicked the ? button
+			if (LeftMousePressed() && openCategory == 0 && infoProbe == -1) {
+				if (mouseX >= 238 && mouseX < 238 + 24 && mouseY >= 128 && mouseY < 128 + 24) {
+					infoProbe = 0;
+				}
+				else if (mouseX >= 238 && mouseX < 238 + 24 && mouseY >= 196 && mouseY < 196 + 24) {
+					infoProbe = 1;
+				}
+				else if (mouseX >= 238 && mouseX < 238 + 24 && mouseY >= 264 && mouseY < 264 + 24) {
+					infoProbe = 2;
+				}
+				else if (mouseX >= 238 && mouseX < 238 + 24 && mouseY >= 332 && mouseY < 332 + 24) {
+					infoProbe = 3;
+				}
+			}
+
+			//closes the details box when the player clicks Return
 			if (LeftMousePressed() && openCategory == 0 && mouseX >= 50 && mouseX < 50 + 210 && mouseY >= 680 && mouseY < 680 + 40) {
 				openCategory = -1;
+				infoProbe = -1;
+			}
+
+			//checks the player clicked the X to close the details box
+			if (LeftMousePressed() && infoProbe != -1) {
+				if (mouseX >= 630 && mouseX < 630 + 30 && mouseY >= 120 && mouseY < 120 + 30) {
+					infoProbe = -1;
+				}
 			}
 		}
 		else if (screen == 6) {
@@ -841,29 +869,77 @@ void drawVab()
 		DrawRectangle(40, 110, 230, 60, Transparent, controlPanelGridLines);
 		DrawRectangle(238, 128, 24, 24, Transparent, controlPanelGridLines);
 		DrawString(55, 116, "Beacon", "Consolas", 15, ButtonText, false);
-		DrawString(55, 134, "84Kg no SAS", "Consolas", 12, ButtonText, false);
+		DrawString(55, 134, "84kg no SAS", "Consolas", 12, ButtonText, false);
 		DrawString(55, 150, "Price = 2.000$", "Consolas", 12, ButtonText, false);
 		DrawString(250, 131, "?", "Consolas", 15, ButtonText, true);
 		DrawRectangle(40, 178, 230, 60, Transparent, controlPanelGridLines);
 		DrawRectangle(238, 196, 24, 24, Transparent, controlPanelGridLines);
 		DrawString(55, 184, "Scout", "Consolas", 15, ButtonText, false);
-		DrawString(55, 202, "100Kg hold SAS", "Consolas", 12, ButtonText, false);
+		DrawString(55, 202, "100kg hold SAS", "Consolas", 12, ButtonText, false);
 		DrawString(55, 218, "Price = 8.000$", "Consolas", 12, ButtonText, false);
 		DrawString(250, 199, "?", "Consolas", 15, ButtonText, true);
 		DrawRectangle(40, 246, 230, 60, Transparent, controlPanelGridLines);
 		DrawRectangle(238, 264, 24, 24, Transparent, controlPanelGridLines);
 		DrawString(55, 252, "Surveyor", "Consolas", 15, ButtonText, false);
-		DrawString(55, 270, "203Kg 3 SAS modes", "Consolas", 12, ButtonText, false);
+		DrawString(55, 270, "203kg 3 SAS modes", "Consolas", 12, ButtonText, false);
 		DrawString(55, 286, "Price = 30.000$", "Consolas", 12, ButtonText, false);
 		DrawString(250, 267, "?", "Consolas", 15, ButtonText, true);
 		DrawRectangle(40, 314, 230, 60, Transparent, controlPanelGridLines);
 		DrawRectangle(238, 332, 24, 24, Transparent, controlPanelGridLines);
 		DrawString(55, 320, "Voyager", "Consolas", 15, ButtonText, false);
-		DrawString(55, 338, "722Kg all SAS modes", "Consolas", 12, ButtonText, false);
+		DrawString(55, 338, "722kg all SAS modes", "Consolas", 12, ButtonText, false);
 		DrawString(55, 354, "Price = 120.000$", "Consolas", 12, ButtonText, false);
 		DrawString(250, 335, "?", "Consolas", 15, ButtonText, true);
 		DrawRectangle(50, 680, 210, 40, Transparent, controlPanelGridLines);
-		DrawString(130, 691, "Return", "Consolas", 15, ButtonText, true);
+		DrawString(155, 691, "Return", "Consolas", 15, ButtonText, true);
+		//draws the details box
+		if (infoProbe != -1) {
+			DrawRectangle(290, 110, 380, 280, controlPanelBackground, ButtonOutline);
+			DrawRectangle(630, 120, 30, 30, Transparent, ButtonOutline);
+			DrawString(645, 127, "X", "Consolas", 15, ButtonText, true);
+			//divider line
+			DrawLine(300, 160, 660, 160, 1, ButtonOutline);
+			if (infoProbe == 0) {
+				DrawString(310, 125, "Beacon", "Consolas", 20, ButtonText, false);
+				DrawString(310, 175, "Mass: 84kg", "Consolas", 15, ButtonText, false);
+				DrawString(310, 200, "SAS: none", "Consolas", 15, ButtonText, false);
+				DrawString(310, 225, "Science slots: 0", "Consolas", 15, ButtonText, false);
+				DrawString(310, 250, "Price: 2.000$", "Consolas", 15, ButtonText, false);
+				DrawString(310, 275, "Based on: Sputnik 1 (1957)", "Consolas", 15, ButtonText, false);
+				DrawString(310, 320, "A simple radio sphere", "Consolas", 15, ButtonText, false);
+				DrawString(310, 345, "Cheap and light, no steering", "Consolas", 15, ButtonText, false);
+			}
+			else if (infoProbe == 1) {
+				DrawString(310, 125, "Scout", "Consolas", 20, ButtonText, false);
+				DrawString(310, 175, "Mass: 100kg", "Consolas", 15, ButtonText, false);
+				DrawString(310, 200, "SAS: hold", "Consolas", 15, ButtonText, false);
+				DrawString(310, 225, "Science slots: 1", "Consolas", 15, ButtonText, false);
+				DrawString(310, 250, "Price: 8.000$", "Consolas", 15, ButtonText, false);
+				DrawString(310, 275, "Based on: game design", "Consolas", 15, ButtonText, false);
+				DrawString(310, 320, "A small core that can", "Consolas", 15, ButtonText, false);
+				DrawString(310, 345, "hold its direction", "Consolas", 15, ButtonText, false);
+			}
+			else if (infoProbe == 2) {
+				DrawString(310, 125, "Surveyor", "Consolas", 20, ButtonText, false);
+				DrawString(310, 175, "Mass: 203kg", "Consolas", 15, ButtonText, false);
+				DrawString(310, 200, "SAS: hold, prograde, retrograde", "Consolas", 15, ButtonText, false);
+				DrawString(310, 225, "Science slots: 2", "Consolas", 15, ButtonText, false);
+				DrawString(310, 250, "Price: 30.000$", "Consolas", 15, ButtonText, false);
+				DrawString(310, 275, "Based on: Mariner 2 (1962)", "Consolas", 15, ButtonText, false);
+				DrawString(310, 320, "Built for visits to toher", "Consolas", 15, ButtonText, false);
+				DrawString(310, 345, "planets, with 2 instruments", "Consolas", 15, ButtonText, false);
+			}
+			else if (infoProbe == 3) {
+				DrawString(310, 125, "Voyager", "Consolas", 20, ButtonText, false);
+				DrawString(310, 175, "Mass: 722kg", "Consolas", 15, ButtonText, false);
+				DrawString(310, 200, "SAS: all", "Consolas", 15, ButtonText, false);
+				DrawString(310, 225, "Science slots: 4", "Consolas", 15, ButtonText, false);
+				DrawString(310, 250, "Price: 120.000$", "Consolas", 15, ButtonText, false);
+				DrawString(310, 275, "Based on: Voyager 1 (1977)", "Consolas", 15, ButtonText, false);
+				DrawString(310, 320, "A deep space probe with", "Consolas", 15, ButtonText, false);
+				DrawString(310, 345, "4 instruments and a dish", "Consolas", 15, ButtonText, false);
+			}
+		}
 	}
 	//draws the rocket statistics
 	DrawRectangle(820, 60, 250, 580, controlPanelBackground, ButtonOutline);
