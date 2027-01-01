@@ -132,6 +132,10 @@ float planetSpeed[planetNumber] = { 0.045, 0.032, 0.024, 0.018, 0.012, 0.009, 0.
 Color planetColor[planetNumber] = { Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune };
 
 const char* planetName[planetNumber] = {"Kerrin", "Ashvel", "Terra Nova", "Rhaxis", "Gorvan", "Sythera", "Ilun", "Dremar"};
+int partCategory[17] = { 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7, 8, 9, 9, 10, 10 };
+const char* partName[17] = { "Battery", "Reaction Wheel", "Small fuel tank", "Small RCS tank", "Small liquid engine", "Small RCS thruster", "Solid booster", "Small antenna", "High-gain dish", "Camera", "Data logger", "Ablative heat shield", "Small parachute", "Nose cone", "Fins", "Drill", "Ore container" };
+const char* partLine1[17] = { "15kg", "40kg", "90kg empty", "20kg empty", "80kg, 60000 N", "15kg, 110 N", "900kg, 400000 N", "5kg", "30kg", "5kg", "10kg", "150kg", "20kg", "40kg", "15kg", "60kg", "30kg" };
+const char* partLine2[17] = { "Powers the probe", "Turns the rocket", "Up to 1000kg fuel", "Up to 100kg fuel", "Isp 310 s", "Isp 220 s", "Up to 6000kg fuel, Isp 250 s", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED" };
 
 int selectedPlanet = -1;
 int planetPosX[planetNumber];
@@ -338,34 +342,34 @@ void run() {
 					openCategory = 0;
 				}
 				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 140 && mouseY < 140 + 32) {
-
+					openCategory = 1;
 				}
 				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 180 && mouseY < 180 + 32) {
-
+					openCategory = 2;
 				}
 				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 220 && mouseY < 220 + 32) {
-
+					openCategory = 3;
 				}
 				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 260 && mouseY < 260 + 32) {
-
+					openCategory = 4;
 				}
 				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 300 && mouseY < 300 + 32) {
-
+					openCategory = 5;
 				}
 				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 340 && mouseY < 340 + 32) {
-
+					openCategory = 6;
 				}
 				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 380 && mouseY < 380 + 32) {
-
+					openCategory = 7;
 				}
 				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 420 && mouseY < 420 + 32) {
-
+					openCategory = 8;
 				}
 				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 460 && mouseY < 460 + 32) {
-
+					openCategory = 9;
 				}
 				else if (mouseX >= 40 && mouseX < 40 + 230 && mouseY >= 500 && mouseY < 500 + 32) {
-
+					openCategory = 10;
 				}
 			}
 
@@ -386,7 +390,7 @@ void run() {
 			}
 
 			//closes the details box when the player clicks Return
-			if (LeftMousePressed() && openCategory == 0 && mouseX >= 50 && mouseX < 50 + 210 && mouseY >= 680 && mouseY < 680 + 40) {
+			if (LeftMousePressed() && openCategory != -1 && mouseX >= 50 && mouseX < 50 + 210 && mouseY >= 680 && mouseY < 680 + 40) {
 				openCategory = -1;
 				infoProbe = -1;
 			}
@@ -926,7 +930,7 @@ void drawVab()
 				DrawString(310, 225, "Science slots: 2", "Consolas", 15, ButtonText, false);
 				DrawString(310, 250, "Price: 30.000$", "Consolas", 15, ButtonText, false);
 				DrawString(310, 275, "Based on: Mariner 2 (1962)", "Consolas", 15, ButtonText, false);
-				DrawString(310, 320, "Built for visits to toher", "Consolas", 15, ButtonText, false);
+				DrawString(310, 320, "Built for visits to other", "Consolas", 15, ButtonText, false);
 				DrawString(310, 345, "planets, with 2 instruments", "Consolas", 15, ButtonText, false);
 			}
 			else if (infoProbe == 3) {
@@ -940,6 +944,20 @@ void drawVab()
 				DrawString(310, 345, "4 instruments and a dish", "Consolas", 15, ButtonText, false);
 			}
 		}
+	}
+	else {
+		int row = 0;
+		for (int i = 0; i < 17; i++) {
+			if (partCategory[i] == openCategory) {
+				DrawString(55, 110 + row * 68, partName[i], "Consolas", 15, ButtonText, false);
+				DrawRectangle(40, 110 + row * 68, 230, 60, Transparent, controlPanelGridLines);
+				DrawString(55, 134 + row * 68, partLine1[i], "Consolas", 12, ButtonText, false);
+				DrawString(55, 150 + row * 68, partLine2[i], "Consolas", 12, ButtonText, false);
+				row++;
+			}
+		}
+		DrawRectangle(50, 680, 210, 40, Transparent, controlPanelGridLines);
+		DrawString(155, 691, "Return", "Consolas", 15, ButtonText, true);
 	}
 	//draws the rocket statistics
 	DrawRectangle(820, 60, 250, 580, controlPanelBackground, ButtonOutline);
