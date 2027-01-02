@@ -8,6 +8,7 @@
 #include <cmath>
 #include <windows.h>
 #include <mmsystem.h>
+#include <cstdio>
 
 #pragma comment(lib, "winmm.lib")
 
@@ -135,6 +136,8 @@ Color planetColor[planetNumber] = { Mercury, Venus, Earth, Mars, Jupiter, Saturn
 const char* planetName[planetNumber] = {"Kerrin", "Ashvel", "Terra Nova", "Rhaxis", "Gorvan", "Sythera", "Ilun", "Dremar"};
 int partCategory[21] = { 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7, 8, 9, 9, 10, 10, 0, 0, 0, 0 };
 const char* partName[21] = { "Battery", "Reaction Wheel", "Small fuel tank", "Small RCS tank", "Small liquid engine", "Small RCS thruster", "Solid booster", "Small antenna", "High-gain dish", "Camera", "Data logger", "Ablative heat shield", "Small parachute", "Nose cone", "Fins", "Drill", "Ore container", "Beacon", "Scout", "Surveyor", "Voyager" };
+//mass of each part, same order as partName
+int partMass[21] = { 15, 40, 90, 20, 80, 15, 900, 5, 30, 5, 10, 150, 20, 40, 15, 60, 30, 84, 100, 203, 722 };
 const char* partLine1[17] = { "15kg", "40kg", "90kg empty", "20kg empty", "80kg, 60000 N", "15kg, 110 N", "900kg, 400000 N", "5kg", "30kg", "5kg", "10kg", "150kg", "20kg", "40kg", "15kg", "60kg", "30kg" };
 const char* partLine2[17] = { "Powers the probe", "Turns the rocket", "Up to 1000kg fuel", "Up to 100kg fuel", "Isp 310 s", "Isp 220 s", "Up to 6000kg fuel, Isp 250 s", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED", "LOCKED" };
 
@@ -1017,6 +1020,16 @@ void drawVab()
 	}
 	//draws the rocket statistics
 	DrawRectangle(820, 60, 250, 580, controlPanelBackground, ButtonOutline);
+	//adds up the mass of all the parts in the rocket
+	int mass = 0;
+	for (int i = 0; i < rocketCount; i++) {
+		mass = mass + partMass[rocketPart[i]];
+	}
+	//shows the title and the mass
+	char text[40];
+	sprintf_s(text, "Dry mass: %d kg", mass);
+	DrawString(835, 70, "STATS", "Consolas", 16, ButtonText, false);
+	DrawString(835, 110, text, "Consolas", 15, ButtonText, false);
 	//draws the frame and title
 	DrawRectangle(10, 10, 1080, 780, Transparent, ButtonOutline);
 	DrawString(30, 18, "VEHICLE ASSEMBLY BUILDING", "Consolas", 16, ButtonText, false);
